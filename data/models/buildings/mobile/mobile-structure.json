@@ -6,11 +6,11 @@
     "deck": {
       "material": "structures/common/worn-diamond-plate",
       "repeat": 12.0,
-      "inset": 4.8,
+      "inset": 9.0,
       "heights": [0.3],
       "runs": [
         {
-          "bays": ["edge-plain", "edge-rail", "edge-chevron", "edge-plain", "edge-lamp"],
+          "bays": ["edge-plain", "edge-plain", "edge-rail", "edge-plain", "edge-lamp"],
           "round": {"piece": "edge-corner", "length": 6.0},
           "seam": {"piece": "roof-seam", "length": 24.0}
         }
@@ -26,44 +26,65 @@
       "varyBays": true,
       "cornerRadius": 6.0,
       "cornerSegments": 1,
-      "floors": {"material": "structures/common/matte-steel", "repeat": 12.0, "inset": 2.0, "heights": [0.05]},
+      "floors": {"material": "structures/common/matte-steel", "repeat": 12.0, "inset": 4.5, "heights": [0.05]},
       "fittings": [
-        {"cupola": [[-10, 9, 0]], "deck-grille": [[10, -9, 30]]},
-        {"mast": [[11, 8, 0]], "hatch": [[-11, -8, 0]]},
-        {"deck-grille": [[-10, -9, 30]], "exhausts": [[11, 9, 0]]},
-        {"dome": [[-11, 9, 0]], "aerial": [[12, -10, 0]], "hatch": [[3, -13, 0]]},
-        {"crates": [[10, 10, 0]], "searchlight": [[-11, -9, 0]]},
-        {"cupola": [[11, -9, 0]], "aerial": [[-12, 10, 0]]}
+        {"cupola": [[-7, 5.5, 0]], "engine-deck": [[6.5, -6, 30]]},
+        {"mast": [[7, 5.5, 0]], "hatch": [[-7, -5.5, 0]]},
+        {"engine-deck": [[-6.5, -6, 30]], "exhausts": [[7, 5.5, 0]]},
+        {"sensor": [[-7, 5.5, 0]], "aerial": [[8, -5, 0]], "hatch": [[1.5, -9, 0]]},
+        {"ventilators": [[7, 6, 0]], "searchlight": [[-7, -5.5, 0]]},
+        {"cupola": [[7, -5.5, 0]], "aerial": [[-8, 5, 0]]}
       ],
       "base": [
         {
-          "bays": ["base-plain", "base-lights", "base-links", "base-plain", "base-grille"],
-          "entrance": "base-hatch",
+          "bays": ["base-plain", "base-lights", "base-plain", "base-stowage", "base-plain"],
+          "entrance": "base-tow",
           "round": {"piece": "corner-base", "length": 6.0},
           "joints": {"start": "base-joint-start", "end": "base-joint-end", "length": 3.0}
         },
         {
-          "bays": ["base-stowage", "base-plain", "base-port", "base-ladder", "base-plain"],
-          "entrance": "base-hatch",
+          "bays": ["base-stowage", "base-plain", "base-pipes", "base-plain"],
+          "entrance": "base-tow",
           "round": {"piece": "corner-base", "length": 6.0},
           "joints": {"start": "base-joint-start", "end": "base-joint-end", "length": 3.0}
         }
       ],
       "floor": [
         {
-          "bays": ["plain", "vision", "stowage", "port", "plain"],
+          "bays": ["plain", "fins", "plain", "plain", "pipes"],
           "round": {"piece": "corner", "length": 6.0},
           "joints": {"start": "joint-start", "end": "joint-end", "length": 3.0}
         },
         {
-          "bays": ["links", "plain", "grille", "plain", "vision"],
+          "bays": ["plain", "plain", "plain", "fins"],
           "round": {"piece": "corner", "length": 6.0},
           "joints": {"start": "joint-start", "end": "joint-end", "length": 3.0}
+        }
+      ],
+      "top": [
+        {
+          "bays": ["top-plain", "top-plain", "top-louvre", "top-plain", "top-plain"],
+          "round": {"piece": "corner-top", "length": 6.0},
+          "joints": {"start": "top-joint-start", "end": "top-joint-end", "length": 3.0}
         },
         {
-          "bays": ["port", "ladder", "plain", "stowage", "plain"],
-          "round": {"piece": "corner", "length": 6.0},
-          "joints": {"start": "joint-start", "end": "joint-end", "length": 3.0}
+          "bays": ["top-plain", "top-louvre", "top-plain", "top-plain"],
+          "round": {"piece": "corner-top", "length": 6.0},
+          "joints": {"start": "top-joint-start", "end": "top-joint-end", "length": 3.0}
+        }
+      ],
+      "single": [
+        {
+          "bays": ["single-plain", "single-louvre", "single-plain", "single-plain"],
+          "entrance": "single-tow",
+          "round": {"piece": "corner-single", "length": 6.0},
+          "joints": {"start": "single-joint-start", "end": "single-joint-end", "length": 3.0}
+        },
+        {
+          "bays": ["single-plain", "single-plain", "single-louvre", "single-plain"],
+          "entrance": "single-tow",
+          "round": {"piece": "corner-single", "length": 6.0},
+          "joints": {"start": "single-joint-start", "end": "single-joint-end", "length": 3.0}
         }
       ]
     }

@@ -5,7 +5,7 @@ every variant shares written once under `shared`. dumps() writes it with short v
 """
 import json
 
-ROLES = ('base', 'floor', 'top')  # A variant's storeys: each a list of the runs the game picks among.
+ROLES = ('base', 'floor', 'top', 'single')  # A variant's storeys: each a list of the runs the game picks among.
 RUN_DEFAULTS = ('planar', 'bay')  # A run's fields a kit may state once for all its runs.
 WIDTH = 118
 

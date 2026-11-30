@@ -10,11 +10,13 @@ mount), and mobile-jets.glb, an airborne VTOL one's lift jets, one level (a duct
 a mount of its own). Their mounts meet the body within SAFE of the hex's middle, under it whatever its outline. A vessel
 moves on nothing drawn.
 
-The body is a hull, not a building: one armour plate a bay, bolted over a dark backing between the hull's rails; a heavy
-armour belt along its lowest storey; vision blocks, shuttered firing ports, engine grilles, stowage bins, spare track
-links, ladders, headlights and an armoured hatch; its top edge an armour chamfer round a steel deck, which carries
-cupolas, hatches, engine-deck grilles, exhausts, masts, aerials and a searchlight, kept off the hex's middle, where an
-armed hex stands its turret.
+The body is a vehicle's hull, not a building (after astra's concepts, 2026-11-30), its storeys' armour by role
+(PROFILES): the lowest on an undercut belly and a heavy belt with tow points and chevrons at its corners, the storeys
+between flush plating with fins, stowage, lamps and pipe runs, the storey under the roof a glacis up to the deck; no
+windows, doors or ladders. The deck, welded and strapped across the joints between modules, carries a vehicle's deck
+gear, not a building's roof: faceted cupolas with periscopes, flush round hatches, louvred engine decks, armoured
+exhaust cowls, intakes and mushroom ventilators, telescopic sensor masts, sensor balls, an armoured searchlight and
+whip antennas, kept off the hex's middle, where an armed hex stands its turret.
 """
 import math
 import sys
@@ -26,9 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import authored_examples as shared
 import civic_habitat as h
 import theme_kits as k
-from civic_habitat import add, cuboid, disc, round_prism
+from civic_habitat import add, cuboid, round_prism
 from glb_geometry import write_glb
-from theme_kits import LEVEL, W, facade, glass
+from theme_kits import LEVEL, W
 
 KIT = 'mobile-structure'
 PLATE = 'structures/turret/turret-paint'  # The armed hexes' turrets wear it too: hull and turrets match.
@@ -43,9 +45,8 @@ DARK = (.16, .17, .18)
 GEAR = (.25, .26, .27)  # Running gear and jet steel, under the hull's shadow.
 STEEL_GREY = (.52, .54, .54)
 PALE = (.80, .80, .76)
-BELT = 5.5  # The lowest storey's armour belt, along its foot.
 GROOVE = 3.0  # How deep a module's vertical edge is bevelled where it meets the next hex's (BayKit joints).
-SEAM = 4.8  # How far in from a module's walls its roof's armoured edge runs: the deck starts there.
+SEAM = 9.0  # How far in from a module's walls the glacis under its roof reaches the deck.
 ROUND = 6.0  # A chamfered corner's facet piece, stretched to each facet.
 PLANAR = {PLATE: 12.0}
 MILITARY = k.DATA/'models/board/scenery/military'
@@ -55,122 +56,150 @@ DOWNWASH = (.62, .84, 1.0)  # The lift fan's glow.
 
 # -- Hull ---------------------------------------------------------------------------------------------
 
-def rivets(z, x0=1.5, x1=W-1.5, step=3.0, y=-.75):
-    x = x0
-    while x <= x1+1e-6:
-        cuboid('rivet', x-.25, x+.25, y-.3, y, z-.25, z+.25, MATTE, TRIM, omit='bk', detail=True)
-        x += step
+# A storey's armour seen end-on, (y, z), y out from the wall's line negative. The storeys between stand flush; the
+# lowest stands on an undercut belly and a heavy belt; the one under the roof leans back from a short skirt to the deck,
+# SEAM in from the wall, a glacis; a one-storey hex's runs from a lower belly and belt straight into its glacis, steep
+# enough to stay a wall (BayKit#planar textures a face leaning back more than 45 degrees as a roof).
+PROFILES = {
+    'base': [(4.0, 0.0), (-3.4, 5.6), (-3.4, 7.4), (-.7, 8.1), (-.7, LEVEL)],
+    'floor': [(-.7, 0.0), (-.7, LEVEL)],
+    'top': [(-.7, 0.0), (-.7, 1.5), (SEAM, LEVEL)],
+    'single': [(4.0, 0.0), (-3.4, 3.4), (-3.4, 4.4), (-.7, 5.0), (SEAM, LEVEL)],
+}
+BELTS = {'base': (-3.4, 5.6, 7.4), 'single': (-3.4, 3.4, 4.4)}  # A belt's face and its foot and head.
+DECK_Z = .3  # The deck over the roof line.
 
 
-def belt(p, q):
-    """The lowest storey's armour belt along its foot, from p to q on the wall's plating (x, y), standing out from it
-    to the left of the way it runs (outward), its top bevelled back to the plating."""
-    d = (q[0]-p[0], q[1]-p[1])
-    n = math.hypot(*d)
-    o = (d[1]/n*1.7, -d[0]/n*1.7)
-    a, b = (p[0]+o[0], p[1]+o[1]), (q[0]+o[0], q[1]+o[1])
-    add('armour belt', PLATE, OLIVE, [(*a, 0), (*b, 0), (*b, BELT-.6), (*a, BELT-.6)], [(0, 1, 2, 3)])
-    add('armour belt', PLATE, OLIVE, [(*a, BELT-.6), (*b, BELT-.6), (*q, BELT+.6), (*p, BELT+.6)], [(0, 1, 2, 3)])
-    add('belt underside', MATTE, JOINT, [(*p, 0), (*q, 0), (*b, 0), (*a, 0)], [(0, 1, 2, 3)])
+def plate(role):
+    """The storey's main plate as a line, (y, z) at its foot and head: what is fitted to it stands out of it."""
+    return tuple(PROFILES[role][-2:])
 
 
-def joint(rng, base):
+def slab_on(name, key, colour, x0, x1, z0, z1, depth, line, omit='', **flags):
+    """A block standing `depth` out of a plate `line` ((y, z) at two heights), from x0 to x1 and heights z0 to z1 on it.
+    omit: of its faces b(ottom), t(op), l(eft), r(ight)."""
+    (ya, za), (yb, zb) = line
+    n = math.hypot(yb-ya, zb-za)
+    ny, nz = -(zb-za)/n, (yb-ya)/n
+    v = []
+    for d in (0, depth):
+        for z in (z0, z1):
+            y = ya+(yb-ya)*(z-za)/(zb-za)
+            v += [(x, y+ny*d, z+nz*d) for x in (x0, x1)]
+    faces = {'f': (4, 5, 7, 6), 't': (2, 6, 7, 3), 'b': (0, 1, 5, 4), 'l': (0, 4, 6, 2), 'r': (1, 3, 7, 5)}
+    add(name, key, colour, v, [f for k_, f in faces.items() if k_ not in omit], **flags)
+
+
+def chevrons_on(x, z, line, size=1.8):
+    """A hazard chevron plate on a plate."""
+    slab_on('chevron', HAZARD, (1, 1, 1), x-size, x+size, z-size*.6, z+size*.6, .12, line, omit='blrt')
+
+
+def tow_eye(x, belt):
+    """A towing shackle on the belt, whose face is `belt` (y, z0, z1)."""
+    y, z0, z1 = belt
+    cuboid('tow eye', x-1.5, x+1.5, y-1.3, y, z0-.3, z0+.3, MATTE, TRIM, omit='k')
+    for a, b in ((x-1.5, x-.9), (x+.9, x+1.5)):
+        cuboid('tow eye', a, b, y-1.3, y, z0+.3, z1+.3, MATTE, TRIM, omit='bk')
+
+
+def joint(rng, role):
     """Where a hex's module ends at the next hex's (BayKit joints), built for a wall's end and mirrored for its start:
-    its vertical edge bevelled GROOVE deep, so neighbouring modules part in a V groove from the deck to the ground; the
-    lowest storey's belt turned round the bevel."""
-    p, q = (0, -.7), (GROOVE, GROOVE-.7)
-    add('armour joint', PLATE, OLIVE, [(*p, 0), (*q, 0), (*q, LEVEL), (*p, LEVEL)], [(0, 1, 2, 3)])
-    if base:
-        belt(p, q)
+    its armour turned GROOVE deep, so neighbouring modules part in a V groove from belly to deck."""
+    points = PROFILES[role]
+    for (ya, za), (yb, zb) in zip(points, points[1:]):
+        add('armour joint', PLATE, OLIVE, [(0, ya, za), (GROOVE, ya+GROOVE, za), (GROOVE, yb+GROOVE, zb), (0, yb, zb)],
+            [(0, 1, 2, 3)])
 
 
-def joint_fill(rng):
-    """What a joint gains where another storey stands on it (BayKit#fill): the storeys' rail turned into the groove."""
-    p, q, o = (0, -1.1), (GROOVE, GROOVE-1.1), .4
-    add('hull rail', MATTE, TRIM, [(*p, LEVEL-1.5), (*q, LEVEL-1.5), (*q, LEVEL), (*p, LEVEL)], [(0, 1, 2, 3)])
-    add('hull rail', MATTE, TRIM, [(p[0], p[1], LEVEL), (q[0], q[1], LEVEL), (q[0], q[1]+o, LEVEL), (p[0], p[1]+o, LEVEL)], [(0, 1, 2, 3)])
+def joint_fill(rng, role):
+    """What a joint gains where another storey stands on it (BayKit#fill): a weld bead along its groove's head."""
+    y = PROFILES[role][-1][0]-.2
+    add('weld bead', MATTE, TRIM, [(0, y, LEVEL-.3), (GROOVE, y+GROOVE, LEVEL-.3), (GROOVE, y+GROOVE, LEVEL), (0, y, LEVEL)],
+        [(0, 1, 2, 3)])
 
 
-def hull_bay(rng, kind, base, length=W):
-    """A hull bay of `kind`, `length` long: one armour plate over a dark backing between the hull's rails; `base`, the
-    lowest storey's, standing on the heavy belt along its foot."""
+def hull_bay(rng, kind, role, length=W):
+    """A hull bay of `kind`, `length` long, in a storey of `role` (PROFILES): its armour and what is fitted to it, as on a
+    vehicle, not a building: louvres, cooling fins, stowage, spare track links, lamps, pipe runs, a tow point and its
+    chevrons; no windows, doors or ladders."""
     L = length
-    facade('hull backing', [], 0, LEVEL, length=L, colour=JOINT, du=12, dv=9, key=MATTE, amount=.2)
-    z0, z1 = (BELT+.6 if base else 1.0), LEVEL-1.9
-    cuboid('armour plate', .45, L-.45, -.7, 0, z0, z1, PLATE, OLIVE, omit='bk')
-    rivets(z0+.7, x1=L-1.5)
-    rivets(z1-.7, x1=L-1.5)
-    # The rail along the storey's top: the joint of two storeys, the roof's chamfer over the highest.
-    cuboid('hull rail', 0, L, -1.1, 0, LEVEL-1.5, LEVEL, MATTE, TRIM, omit='bklr')
-    if base:
-        belt((0, -.7), (L, -.7))
-        rivets(BELT-1.6, x1=L-1.5, y=-2.45)
-    if kind == 'vision':
-        for x0, x1 in ((4, 10), (14, 20)):
-            cuboid('vision frame', x0-.6, x1+.6, -1.6, -.7, 11.2, 13.6, MATTE, TRIM, omit='bk')
-            glass('vision block', x0, x1, 11.7, 13.1, -1.62, rng.random() < .75)
-    elif kind == 'port':
-        # A shuttered firing port: an armoured lid on its hinge over a dark slot.
-        cuboid('armour port lid', 8, 16, -1.7, -.7, 8.0, 12.6, PLATE, OLIVE, omit='bk')
-        cuboid('port hinge', 7.4, 16.6, -2.1, -1.5, 12.6, 13.3, MATTE, TRIM, omit='bk')
-        add('port slot', MATTE, DARK, [(9, -.74, 7.0), (15, -.74, 7.0), (15, -.74, 8.0), (9, -.74, 8.0)], [(0, 1, 2, 3)])
-    elif kind == 'grille':
-        top = 13.0
-        cuboid('grille frame', 4.5, 19.5, -1.8, -.7, z0+.8 if base else 4.0, top, MATTE, TRIM, omit='bk')
-        lo = (z0+.8 if base else 4.0)+.7
-        add('grille', SLATS, h.LOUVRE, [(5.2, -1.82, lo), (18.8, -1.82, lo), (18.8, -1.82, top-.7), (5.2, -1.82, top-.7)], [(0, 1, 2, 3)])
+    points = PROFILES[role]
+    for (ya, za), (yb, zb) in zip(points, points[1:]):
+        add('armour belly' if ya > 0 else 'armour plate', PLATE, OLIVE, [(0, ya, za), (L, ya, za), (L, yb, zb), (0, yb, zb)],
+            [(0, 1, 2, 3)])
+    line = plate(role)
+    lo, hi = line[0][1], line[1][1]
+    glacis = role in ('top', 'single')
+    belt = BELTS.get(role)
+    if belt:
+        x, row = 1.5, (belt[1]+belt[2])/2
+        while x <= L-1.5+1e-6:
+            cuboid('rivet', x-.25, x+.25, belt[0]-.3, belt[0], row-.25, row+.25, MATTE, TRIM, omit='k', detail=True)
+            x += 3.0
+    if glacis:
+        # The glacis' head under the deck's rim, its plates bolted along it.
+        x = 1.5
+        while x <= L-1.5+1e-6:
+            slab_on('rivet', MATTE, TRIM, x-.25, x+.25, hi-1.6, hi-1.1, .3, line, omit='b', detail=True)
+            x += 3.0
+    # A plate's joint with the next, upright, so the hull reads as plated, not as storeys.
+    slab_on('panel seam', MATTE, JOINT, L-.15, L+.15, lo+.5, hi-1.8, .06, line, omit='blrt', detail=True)
+    span = hi-lo
+    if kind == 'louvre':
+        z0, z1 = lo+span*.12, lo+span*.62
+        slab_on('louvre frame', MATTE, TRIM, 2.6, L-2.6, z0, z1, .8, line)
+        slab_on('louvre', SLATS, h.LOUVRE, 3.3, L-3.3, z0+.7, z1-.7, .84, line, omit='blrt')
+    elif kind == 'fins':
+        # Cooling fins in the hull's own armour: ribbing, not openings.
+        x = 3.6
+        while x <= L-3.6+1e-6:
+            slab_on('armour fin', PLATE, OLIVE, x-.3, x+.3, lo+span*.18, hi-span*.18, 1.8, line)
+            x += 2.4
     elif kind == 'stowage':
         for x0, x1 in ((2.5, 10.8), (13.2, 21.5)):
-            cuboid('stowage bin', x0, x1, -3.6, -.7, 9.0, 13.4, MATTE, (.40, .43, .31))
-            cuboid('stowage lid', x0-.2, x1+.2, -3.8, -.7, 13.4, 14.0, MATTE, TRIM, omit='b')
-            for x in (x0+1.6, x1-1.6):
-                cuboid('stowage strap', x-.3, x+.3, -3.7, -3.55, 9.0, 13.4, MATTE, DARK, omit='bkt', detail=True)
-    elif kind == 'links':
-        # Spare track links hung on the plate, shoe by shoe.
-        cuboid('spare track hanger', 2.5, 21.5, -2.2, -.7, 15.0, 15.6, MATTE, TRIM, omit='bk')
-        for i in range(4):
-            x = 3.2+i*4.6
-            cuboid('spare track', x, x+4.0, -1.9, -.7, 9.2, 15.0, MATTE, (.19, .19, .2), omit='bk')
-            cuboid('spare track grouser', x+.3, x+3.7, -2.4, -1.9, 11.6, 12.4, MATTE, (.24, .24, .25), omit='bk', detail=True)
-    elif kind == 'ladder':
-        for x in (10.6, 13.4):
-            cuboid('ladder stile', x-.25, x+.25, -2.0, -.7, 0, LEVEL, MATTE, TRIM, omit='bk')
-        z = 1.2
-        while z < LEVEL:
-            cuboid('ladder rung', 10.6, 13.4, -1.9, -1.5, z, z+.35, MATTE, STEEL_GREY, omit='bk', detail=True)
-            z += 2.2
+            z0 = lo+span*.25
+            slab_on('stowage bin', MATTE, (.40, .43, .31), x0, x1, z0, z0+4.4, 2.6, line)
+            slab_on('stowage lid', MATTE, TRIM, x0-.2, x1+.2, z0+4.4, z0+5.0, 2.8, line, omit='b')
     elif kind == 'lights':
+        z0 = lo+span*.35
         for x in (6.5, 17.5):
-            cuboid('lamp housing', x-2.2, x+2.2, -2.2, -.7, 9.0, 12.6, MATTE, TRIM, omit='bk')
-            disc('headlight', x, -2.22, 10.8, 1.5, '-y', MATTE, PALE, sides=10, light='night')
-        cuboid('hazard plate', 9.6, 14.4, -1.0, -.7, 7.6, 13.4, HAZARD, (1, 1, 1), omit='bk')
-    elif kind == 'hatch':
-        # The armoured side hatch: its leaf in a hazard frame, a lamp over it, rungs down the belt.
-        cuboid('hatch frame', 7.0, 17.0, -1.3, -.7, z0, z0+9.6, HAZARD, (1, 1, 1), omit='bk')
-        cuboid('hatch leaf', 8.0, 16.0, -1.9, -1.3, z0, z0+8.8, MATTE, (.37, .39, .34), omit='bk')
-        cuboid('hatch handle', 14.2, 14.8, -2.3, -1.9, z0+4.0, z0+5.8, MATTE, DARK, omit='bk', detail=True)
-        cuboid('hatch lamp', 11.2, 12.8, -1.7, -1.1, z0+9.9, z0+10.6, MATTE, PALE, omit='bk', light='night')
-        z = .9
-        while z < z0-.4:
-            cuboid('hatch rung', 10.4, 13.6, -3.1, -2.4, z, z+.35, MATTE, STEEL_GREY, omit='bk')
-            z += 1.6
+            slab_on('lamp housing', MATTE, TRIM, x-2.3, x+2.3, z0, z0+3.2, 1.5, line)
+            slab_on('headlight', MATTE, PALE, x-1.6, x+1.6, z0+.6, z0+2.6, 1.56, line, omit='blrt', light='night')
+    elif kind == 'pipes':
+        for z in (lo+span*.4, lo+span*.52):
+            slab_on('pipe run', MATTE, (.33, .34, .33), .1, L-.1, z-.45, z+.45, 1.0, line)
+        for x in (4.0, 12.0, 20.0):
+            z = lo+span*.46
+            slab_on('pipe bracket', MATTE, DARK, x-.4, x+.4, z-1.6, z+1.6, 1.25, line, detail=True)
+    elif kind in ('tow', 'corner') and belt:
+        # A tow point on the belt, hazard chevrons over it: a lowest storey's front, and every corner of its hull.
+        for x in ((L/2,) if kind == 'corner' else (L/2-4.5, L/2+4.5)):
+            chevrons_on(x, lo+(3.0 if glacis else 2.4), line, size=1.4 if kind == 'corner' else 1.8)
+        tow_eye(L/2, belt)
     k.back_wall(L, 0, LEVEL, colour=k.DARK_BACK)
 
 
 # -- Roof ---------------------------------------------------------------------------------------------
 
-def edge(rng, kind, length=W, out=-1.2):
-    """The module's top edge, `length` long: an armour chamfer from `out` (over the wall's top rail; 0 on a joint, where
-    the next module's chamfer meets it in a V groove: a seam) in to the deck, SEAM in, and its inner lip."""
+def edge(rng, kind, length=W):
+    """The deck's rim, where the storey under the roof ends SEAM in from the wall (its glacis' head): a low coaming,
+    and on some lengths a handrail or a marker lamp."""
     L = length
-    add('armour chamfer', PLATE, OLIVE, [(0, out, -3.8), (L, out, -3.8), (L, SEAM, 1.1), (0, SEAM, 1.1)], [(0, 1, 2, 3)])
-    add('chamfer back', MATTE, TRIM, [(L, SEAM, 0), (0, SEAM, 0), (0, SEAM, 1.1), (L, SEAM, 1.1)], [(0, 1, 2, 3)])
+    cuboid('deck coaming', 0, L, SEAM-.3, SEAM+.6, -.4, DECK_Z+.45, MATTE, TRIM, omit='bk')
     if kind == 'rail':
-        h.rail('edge rail', (0, SEAM+.8, 0), (L, SEAM+.8, 0), height=3.0, spacing=6)
+        h.rail('edge rail', (0, SEAM+1.4, DECK_Z), (L, SEAM+1.4, DECK_Z), height=3.0, spacing=6)
     elif kind == 'lamp':
-        cuboid('marker lamp', 11.2, 12.8, SEAM-1.4, SEAM-.2, .6, 1.6, MATTE, PALE, light='night')
-    elif kind == 'chevron':
-        add('chevron', HAZARD, (1, 1, 1), [(2, -.75, -3.4), (22, -.75, -3.4), (22, .15, -2.66), (2, .15, -2.66)], [(0, 1, 2, 3)])
+        cuboid('marker lamp', 11.2, 12.8, SEAM-.5, SEAM+.3, DECK_Z+.45, DECK_Z+1.1, MATTE, PALE, light='night')
+
+
+def roof_seam(rng):
+    """The deck across a joint between modules: a strip of deck, a weld bead along the joint, strap halves across it."""
+    add('deck seam', DECK, (1, 1, 1), [(0, 0, DECK_Z-.02), (W, 0, DECK_Z-.02), (W, SEAM, DECK_Z-.02), (0, SEAM, DECK_Z-.02)],
+        [(0, 1, 2, 3)])
+    cuboid('weld bead', 0, W, 0, .35, DECK_Z-.02, DECK_Z+.18, MATTE, TRIM, omit='b', detail=True)
+    for x in (5.0, 19.0):
+        cuboid('seam strap', x-1.0, x+1.0, 0, 3.4, DECK_Z-.02, DECK_Z+.35, MATTE, TRIM, omit='bk')
 
 
 def strut(name, a, b, r, key, colour, detail=False, sides=4):
@@ -210,126 +239,179 @@ def frustum(name, x, y, z0, z1, r0, r1, key, colour, sides=12, cap=True, bottom=
     add(name, key, colour, verts, faces, **flags)
 
 
+def block(name, key, colour, cx, cy, z0, z1, half_x, half_y, angle=0.0, omit='', **flags):
+    """A box half_x by half_y about (cx, cy), turned `angle` radians, from z0 to z1 (faces as cuboid's)."""
+    c, s = math.cos(angle), math.sin(angle)
+    corners = [(cx+c*x-s*y, cy+s*x+c*y) for x, y in ((-half_x, -half_y), (half_x, -half_y), (half_x, half_y), (-half_x, half_y))]
+    v = [(x, y, z) for z in (z0, z1) for x, y in corners]
+    faces = {'b': (3, 2, 1, 0), 't': (4, 5, 6, 7), 'f': (0, 1, 5, 4), 'r': (1, 2, 6, 5), 'k': (2, 3, 7, 6), 'l': (3, 0, 4, 7)}
+    add(name, key, colour, v, [f for k_, f in faces.items() if k_ not in omit], **flags)
+
+
 def mast(rng):
-    """A lattice mast with a radar bar on its platform."""
-    feet, heads = 3.0, 1.1
-    for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
-        strut('mast leg', (sx*feet, sy*feet, 0), (sx*heads, sy*heads, 20), .28, MATTE, STEEL_GREY)
-    for z0, z1 in ((0, 6.5), (6.5, 13), (13, 20)):
-        f0, f1 = feet+(heads-feet)*z0/20, feet+(heads-feet)*z1/20
-        for (ax, ay), (bx, by) in (((1, 1), (-1, 1)), ((-1, 1), (-1, -1)), ((-1, -1), (1, -1)), ((1, -1), (1, 1))):
-            strut('mast brace', (ax*f0, ay*f0, z0), (bx*f1, by*f1, z1), .14, MATTE, STEEL_GREY, detail=True)
-    cuboid('mast platform', -2.2, 2.2, -2.2, 2.2, 20, 20.6, MATTE, TRIM)
-    cuboid('radar', -6, 6, -.5, .5, 21.4, 23.4, MATTE, PALE)
-    cuboid('radar neck', -.5, .5, -.5, .5, 20.6, 21.4, MATTE, DARK, omit='bt')
-    cuboid('mast foot', -3.6, 3.6, -3.6, 3.6, 0, .8, MATTE, TRIM, omit='b')
+    """A telescopic sensor mast: its hinge block, three tube sections and their collars, an optics head under a flat
+    radar panel."""
+    block('mast hinge', MATTE, TRIM, 0, 0, 0, 1.6, 2.0, 1.5, omit='b')
+    for z0, z1, r in ((1.6, 9.0, .8), (9.0, 15.0, .6), (15.0, 19.0, .45)):
+        frustum('mast tube', 0, 0, z0, z1, r, r, MATTE, STEEL_GREY, sides=8)
+        frustum('mast collar', 0, 0, z1-.5, z1, r+.25, r+.25, MATTE, TRIM, sides=8, detail=True)
+    block('sensor head', MATTE, (.36, .38, .34), 0, 0, 19.0, 20.8, 1.3, 1.0)
+    block('sensor optics', h.DARK_GLASS, (.20, .26, .28), 0, -1.02, 19.5, 20.3, .8, .04, omit='bk')
+    block('radar neck', MATTE, DARK, 0, 0, 20.8, 21.4, .3, .3, omit='bt')
+    block('radar panel', MATTE, PALE, 0, 0, 21.4, 23.6, 3.2, .25)
 
 
 def cupola(rng):
-    """A commander's cupola: an armoured drum with vision blocks round it and a hatch on top."""
-    round_prism('cupola ring', 0, 0, 0, 1.0, 5.2, MATTE, TRIM, 10)
-    frustum('armour cupola', 0, 0, 1.0, 4.6, 4.6, 3.8, PLATE, OLIVE, sides=10, cap=False)
-    add('cupola top', MATTE, TRIM, ring(0, 0, 4.6, 3.8, 10), [tuple(range(10))])
-    for i in range(5):
-        a = i*math.tau/5
-        cx, cy = 4.15*math.cos(a), 4.15*math.sin(a)
-        verts = [(cx-1.0*math.sin(a)*s+.1*math.cos(a), cy+1.0*math.cos(a)*s+.1*math.sin(a), z) for z in (2.4, 3.3) for s in (1, -1)]
-        add('cupola vision', h.DARK_GLASS, (.30, .40, .42), [verts[0], verts[1], verts[3], verts[2]], [(0, 1, 2, 3)])
-    cuboid('cupola hatch', -2.0, 2.0, -2.0, 2.0, 4.6, 5.2, PLATE, OLIVE, omit='b')
+    """A commander's cupola: a low faceted armour ring leaning in, periscope heads round its rim, a domed round hatch
+    on its hinge block."""
+    frustum('armour cupola', 0, 0, 0, 2.6, 4.4, 3.5, PLATE, OLIVE, sides=8, cap=False, start=math.pi/8)
+    add('cupola rim', MATTE, TRIM, ring(0, 0, 2.6, 3.5, 8, math.pi/8), [tuple(range(8))])
+    for i in range(6):
+        a = math.pi/6+i*math.tau/6
+        block('periscope', MATTE, DARK, 2.9*math.cos(a), 2.9*math.sin(a), 2.6, 3.4, .45, .9, a, omit='b')
+    frustum('armour hatch', 0, 0, 2.6, 3.0, 2.0, 1.7, PLATE, OLIVE, sides=12)
+    frustum('armour hatch', 0, 0, 3.0, 3.3, 1.7, 1.0, PLATE, OLIVE, sides=12)
+    block('hatch hinge', MATTE, DARK, -2.1, 0, 2.6, 3.3, .4, 1.2, omit='b')
 
 
 def roof_hatch(rng):
-    cuboid('hatch coaming', -3, 3, -3, 3, 0, 1.2, MATTE, TRIM, omit='b')
-    cuboid('armour hatch lid', -2.6, 2.6, -2.6, 2.6, 1.2, 1.7, PLATE, OLIVE, omit='b')
-    cuboid('hatch handle', -1, 1, -.2, .2, 1.7, 2.2, MATTE, DARK, omit='b', detail=True)
+    """A flush round armoured hatch: its coaming, its domed lid, the hinge block and a grab handle."""
+    frustum('hatch coaming', 0, 0, 0, .5, 3.0, 2.8, MATTE, TRIM, sides=14)
+    frustum('armour hatch lid', 0, 0, .5, .9, 2.6, 2.2, PLATE, OLIVE, sides=14)
+    block('hatch hinge', MATTE, DARK, 0, 2.7, .3, 1.1, 1.3, .5, omit='b')
+    block('hatch handle', MATTE, DARK, 0, -1.1, .9, 1.25, .8, .15, omit='b', detail=True)
 
 
-def engine_grille(rng):
-    """An engine-deck grille: louvres in a raised frame."""
-    cuboid('grille frame', -7, 7, -4.5, 4.5, 0, .9, MATTE, TRIM, omit='b')
-    add('deck grille', SLATS, h.LOUVRE, [(-6.3, -3.8, .92), (6.3, -3.8, .92), (6.3, 3.8, .92), (-6.3, 3.8, .92)], [(0, 1, 2, 3)])
-    for x in (-2.1, 2.1):
-        cuboid('grille bar', x-.25, x+.25, -4.2, 4.2, .92, 1.3, MATTE, TRIM, omit='b', detail=True)
+def engine_deck(rng):
+    """An engine deck: armoured louvre plates leaning over the cooling grille in a bolted frame."""
+    cuboid('engine deck frame', -4.4, 4.4, -2.9, 2.9, 0, .6, MATTE, TRIM, omit='b')
+    add('deck grille', SLATS, h.LOUVRE, [(-4.0, -2.5, .62), (4.0, -2.5, .62), (4.0, 2.5, .62), (-4.0, 2.5, .62)], [(0, 1, 2, 3)])
+    for i in range(4):
+        x0 = -3.9+i*1.95
+        add('armour louvre', PLATE, OLIVE, [(x0, 2.5, .65), (x0, -2.5, .65), (x0+1.6, -2.5, 1.35), (x0+1.6, 2.5, 1.35)], [(0, 1, 2, 3)])
+        add('armour louvre', PLATE, OLIVE, [(x0+1.6, -2.5, .65), (x0+1.6, 2.5, .65), (x0+1.6, 2.5, 1.35), (x0+1.6, -2.5, 1.35)],
+            [(0, 1, 2, 3)])
+    for x in (-4.2, 4.2):
+        for y in (-2.7, 0.0, 2.7):
+            cuboid('deck bolt', x-.2, x+.2, y-.2, y+.2, .6, .85, MATTE, DARK, omit='b', detail=True)
 
 
 def exhausts(rng):
-    """Two exhaust stacks behind a heat shield, soot-dark at their lips."""
-    cuboid('exhaust shield', -4.4, 4.4, 1.4, 2.0, 0, 6.5, MATTE, TRIM)
-    for x in (-2.2, 2.2):
-        frustum('exhaust', x, 0, 0, 7.5, 1.3, 1.1, MATTE, (.33, .32, .30), cap=False, sides=8)
-        add('exhaust mouth', MATTE, (.05, .05, .05), ring(x, 0, 7.2, 1.0, 8), [tuple(range(8))])
+    """The engine's exhaust: a sloped armour cowl, two short stacks leaning aft with their rain caps, soot behind."""
+    add('armour exhaust cowl', PLATE, OLIVE, [(-3.0, -1.8, 0), (3.0, -1.8, 0), (3.0, -.6, 2.4), (-3.0, -.6, 2.4)], [(0, 1, 2, 3)])
+    add('armour exhaust cowl', PLATE, OLIVE, [(-3.0, -.6, 2.4), (3.0, -.6, 2.4), (3.0, 1.8, 2.4), (-3.0, 1.8, 2.4)], [(0, 1, 2, 3)])
+    add('armour exhaust cowl', PLATE, OLIVE, [(3.0, 1.8, 0), (-3.0, 1.8, 0), (-3.0, 1.8, 2.4), (3.0, 1.8, 2.4)], [(0, 1, 2, 3)])
+    for x in (-3.0, 3.0):
+        side = [(x, -1.8, 0), (x, 1.8, 0), (x, 1.8, 2.4), (x, -.6, 2.4)]
+        add('armour exhaust cowl', PLATE, OLIVE, side if x > 0 else side[::-1], [(0, 1, 2, 3)])
+    for x in (-1.5, 1.5):
+        strut('exhaust stack', (x, .6, 2.0), (x, 1.6, 4.6), .55, MATTE, (.33, .32, .30), sides=8)
+        block('exhaust cap', MATTE, (.20, .19, .18), x, 1.8, 4.9, 5.1, .75, .75, omit='', detail=True)
+    add('soot', MATTE, (.08, .08, .08), [(-3.2, 1.8, .02), (3.2, 1.8, .02), (3.6, 4.6, .02), (-3.6, 4.6, .02)], [(0, 1, 2, 3)])
 
 
-def dome(rng):
-    """A sensor radome on a short drum."""
-    round_prism('dome drum', 0, 0, 0, 2.4, 5.4, MATTE, TRIM, 12)
-    rings = [(0, 5.2), (1.6, 4.9), (3.0, 4.1), (4.0, 2.9), (4.6, 1.5), (4.8, 0)]
+def sensor(rng):
+    """An armoured sensor ball: its faceted mount and the ball, a dark optics window facing forward."""
+    frustum('armour sensor mount', 0, 0, 0, 1.4, 3.0, 2.4, PLATE, OLIVE, sides=8, start=math.pi/8)
+    rings = [(1.4, 1.2), (1.9, 2.0), (2.7, 2.3), (3.5, 2.0), (4.0, 1.2), (4.2, 0)]
     for (za, ra), (zb, rb) in zip(rings, rings[1:]):
-        frustum('dome', 0, 0, 2.4+za, 2.4+zb, ra, rb, PLATE, PALE, cap=False)
+        frustum('sensor ball', 0, 0, za, zb, ra, rb, MATTE, (.40, .42, .38), sides=12, cap=False)
+    block('sensor window', h.DARK_GLASS, (.20, .26, .28), 0, -2.25, 2.3, 3.1, .9, .06, omit='bk')
 
 
-def crates(rng):
-    """Ammunition crates lashed on the deck."""
-    for x0, y0, x1, y1, z0 in ((-4, -3, 1, 1, 0), (1.4, -3, 5.4, .6, 0), (-3, -2.6, .6, .8, 3.2)):
-        cuboid('crate', x0, x1, y0, y1, z0, z0+3.2, MATTE, (.36, .39, .28), omit='b')
-        cuboid('crate band', x0-.05, x1+.05, y0-.05, y1+.05, z0+1.3, z0+1.8, MATTE, DARK, omit='bt', detail=True)
+def ventilators(rng):
+    """Air intakes: an armoured intake box, its mesh facing aft, and two mushroom ventilator heads."""
+    block('armour intake', PLATE, OLIVE, -1.4, 0, 0, 2.4, 2.4, 2.2, omit='b')
+    add('intake mesh', SLATS, h.LOUVRE, [(-3.0, 2.22, .4), (.2, 2.22, .4), (.2, 2.22, 2.0), (-3.0, 2.22, 2.0)], [(3, 2, 1, 0)])
+    for y in (-1.3, 1.3):
+        frustum('ventilator stem', 2.6, y, 0, 1.3, .55, .55, MATTE, TRIM, sides=8, cap=False)
+        frustum('ventilator head', 2.6, y, 1.3, 1.7, 1.3, 1.3, MATTE, TRIM, sides=10, cap=False)
+        frustum('ventilator head', 2.6, y, 1.7, 2.2, 1.3, .7, MATTE, TRIM, sides=10)
 
 
 def searchlight(rng):
-    round_prism('searchlight pedestal', 0, 0, 0, 3.0, .8, MATTE, TRIM, 8)
-    cuboid('searchlight housing', -1.6, 1.6, -1.4, 1.8, 3.0, 5.6, MATTE, (.36, .38, .34))
-    add('searchlight lens', MATTE, PALE, [(-1.3, -1.45, 3.3), (1.3, -1.45, 3.3), (1.3, -1.45, 5.3), (-1.3, -1.45, 5.3)], [(0, 1, 2, 3)],
+    """An armoured searchlight: its pedestal, the yoke and the lamp drum between it, an armoured shutter over the lens."""
+    round_prism('searchlight pedestal', 0, 0, 0, 1.8, 1.2, MATTE, TRIM, 8)
+    for x in (-1.9, 1.9):
+        block('searchlight yoke', MATTE, TRIM, x, 0, 1.8, 4.6, .25, .7, omit='b')
+    strut('searchlight drum', (0, 1.4, 3.6), (0, -1.6, 3.6), 1.6, MATTE, (.36, .38, .34), sides=12)
+    add('searchlight lens', MATTE, PALE, [(-1.3, -1.62, 2.6), (1.3, -1.62, 2.6), (1.3, -1.62, 4.6), (-1.3, -1.62, 4.6)], [(0, 1, 2, 3)],
         light='night')
+    block('searchlight shutter', MATTE, DARK, 0, -1.4, 4.7, 5.0, 1.6, .9, omit='b', detail=True)
 
 
 def aerial(rng):
-    cuboid('aerial base', -1.2, 1.2, -1.2, 1.2, 0, 1.6, MATTE, TRIM, omit='b')
-    strut('aerial', (0, 0, 1.6), (0, 0, 17), .12, MATTE, DARK)
+    """Two whip antennas on spring mounts on their armoured base."""
+    block('antenna base', MATTE, TRIM, 0, 0, 0, 1.2, 1.8, 1.0, omit='b')
+    for x in (-1.0, 1.0):
+        frustum('antenna spring', x, 0, 1.2, 2.4, .35, .3, MATTE, DARK, sides=6)
+        strut('aerial', (x, 0, 2.4), (x*1.6, 0, 16.0), .1, MATTE, DARK)
 
 
-BAYS = ('plain', 'vision', 'port', 'grille', 'stowage', 'links', 'ladder', 'lights')
-PIECES = {**{name: (lambda rng, name=name: hull_bay(rng, name, False)) for name in BAYS},
-          **{'base-'+name: (lambda rng, name=name: hull_bay(rng, name, True)) for name in BAYS+('hatch',)},
-          **{'edge-'+name: (lambda rng, name=name: edge(rng, name)) for name in ('plain', 'rail', 'lamp', 'chevron')},
-          # A hex's module: its joints with the next hex's, its chamfered corners, its roof's seams along the joints.
-          'joint-end': lambda rng: joint(rng, False), 'joint-start': k.mirrored(lambda rng: joint(rng, False), GROOVE),
-          'base-joint-end': lambda rng: joint(rng, True), 'base-joint-start': k.mirrored(lambda rng: joint(rng, True), GROOVE),
-          **{name+'-fill': fill for name, fill in (('joint-end', joint_fill), ('joint-start', k.mirrored(joint_fill, GROOVE)),
-                                                    ('base-joint-end', joint_fill), ('base-joint-start', k.mirrored(joint_fill, GROOVE)))},
-          'corner': lambda rng: hull_bay(rng, 'plain', False, ROUND), 'corner-base': lambda rng: hull_bay(rng, 'plain', True, ROUND),
-          'edge-corner': lambda rng: edge(rng, 'plain', ROUND), 'roof-seam': lambda rng: edge(rng, 'plain', out=0.0),
-          'cupola': cupola, 'hatch': roof_hatch, 'deck-grille': engine_grille, 'exhausts': exhausts, 'mast': mast, 'dome': dome,
-          'crates': crates, 'searchlight': searchlight, 'aerial': aerial}
-# Kept off the hex's middle (about 9 units round it), where an armed hex stands its turret.
+# A storey's bays by role: the lowest storey's and a one-storey hex's carry their tow point where a building's door
+# would stand; the storeys between plain plating, fins and pipe runs; the glacis under the roof a big louvre now and then.
+BAYS = {'base': ('plain', 'lights', 'stowage', 'pipes', 'tow'), 'floor': ('plain', 'fins', 'pipes'),
+        'top': ('plain', 'louvre'), 'single': ('plain', 'louvre', 'tow')}
+PIECE_PREFIX = {'base': 'base-', 'floor': '', 'top': 'top-', 'single': 'single-'}
+
+
+def role_pieces(role):
+    """A storey role's bays, joints (and their fills) and rounded corners' facets."""
+    prefix, pieces = PIECE_PREFIX[role], {}
+    for kind in BAYS[role]:
+        pieces[prefix+kind] = lambda rng, kind=kind: hull_bay(rng, kind, role)
+    end, fill = (lambda rng: joint(rng, role)), (lambda rng: joint_fill(rng, role))
+    pieces[prefix+'joint-end'] = end
+    pieces[prefix+'joint-start'] = k.mirrored(end, GROOVE)
+    pieces[prefix+'joint-end-fill'] = fill
+    pieces[prefix+'joint-start-fill'] = k.mirrored(fill, GROOVE)
+    pieces['corner'+('-'+role if prefix else '')] = lambda rng: hull_bay(rng, 'corner', role, ROUND)
+    return pieces
+
+
+PIECES = {**{name: piece for role in PROFILES for name, piece in role_pieces(role).items()},
+          **{'edge-'+name: (lambda rng, name=name: edge(rng, name)) for name in ('plain', 'rail', 'lamp')},
+          'edge-corner': lambda rng: edge(rng, 'plain', ROUND), 'roof-seam': roof_seam,
+          'cupola': cupola, 'hatch': roof_hatch, 'engine-deck': engine_deck, 'exhausts': exhausts, 'mast': mast, 'sensor': sensor,
+          'ventilators': ventilators, 'searchlight': searchlight, 'aerial': aerial}
+# Kept off the hex's middle (about 9 units round it), where an armed hex stands its turret, and near enough to it to stay
+# on the deck of a hex whose sides are mostly open (the glacis takes SEAM of it).
 FITTINGS = [
-    {'cupola': [[-10, 9, 0]], 'deck-grille': [[10, -9, 30]]},
-    {'mast': [[11, 8, 0]], 'hatch': [[-11, -8, 0]]},
-    {'deck-grille': [[-10, -9, 30]], 'exhausts': [[11, 9, 0]]},
-    {'dome': [[-11, 9, 0]], 'aerial': [[12, -10, 0]], 'hatch': [[3, -13, 0]]},
-    {'crates': [[10, 10, 0]], 'searchlight': [[-11, -9, 0]]},
-    {'cupola': [[11, -9, 0]], 'aerial': [[-12, 10, 0]]},
+    {'cupola': [[-7, 5.5, 0]], 'engine-deck': [[6.5, -6, 30]]},
+    {'mast': [[7, 5.5, 0]], 'hatch': [[-7, -5.5, 0]]},
+    {'engine-deck': [[-6.5, -6, 30]], 'exhausts': [[7, 5.5, 0]]},
+    {'sensor': [[-7, 5.5, 0]], 'aerial': [[8, -5, 0]], 'hatch': [[1.5, -9, 0]]},
+    {'ventilators': [[7, 6, 0]], 'searchlight': [[-7, -5.5, 0]]},
+    {'cupola': [[7, -5.5, 0]], 'aerial': [[-8, 5, 0]]},
 ]
-def storey(bays, base):
-    """A storey's run: its bays, its corners' facets, its module's joints GROOVE long (a ground storey's door among them)."""
-    result = k.run(bays, PLANAR, 'base-hatch' if base else None, 'corner-base' if base else 'corner',
-                   'base-joint' if base else 'joint')
+
+
+def storey(bays, role):
+    """A storey's run of `role`: its bays, its corners' facets, its module's joints GROOVE long (a ground storey's tow
+    point among them, where a building's door would be)."""
+    prefix = PIECE_PREFIX[role]
+    result = k.run([prefix+bay for bay in bays], PLANAR, prefix+'tow' if 'tow' in BAYS[role] else None,
+                   'corner'+('-'+role if prefix else ''), prefix+'joint' if prefix else 'joint')
     result['joints']['length'] = GROOVE
     return result
 
 
-ROOFS = {'deck': {'material': DECK, 'repeat': 12.0, 'inset': SEAM, 'heights': [0.3],
-                  'runs': [k.run(['edge-plain', 'edge-rail', 'edge-chevron', 'edge-plain', 'edge-lamp'], PLANAR,
+ROOFS = {'deck': {'material': DECK, 'repeat': 12.0, 'inset': SEAM, 'heights': [DECK_Z],
+                  'runs': [k.run(['edge-plain', 'edge-plain', 'edge-rail', 'edge-plain', 'edge-lamp'], PLANAR,
                                  round_piece='edge-corner', seam='roof-seam')]}}
 VARIANT = {
     'name': 'default', 'roof': 'deck', 'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True,
     'cornerRadius': ROUND, 'cornerSegments': 1,
-    'floors': {'material': MATTE, 'repeat': 12.0, 'inset': 2.0, 'heights': [0.05]},
+    'floors': {'material': MATTE, 'repeat': 12.0, 'inset': 4.5, 'heights': [0.05]},
     'fittings': FITTINGS,
-    'base': [storey(['base-plain', 'base-lights', 'base-links', 'base-plain', 'base-grille'], True),
-             storey(['base-stowage', 'base-plain', 'base-port', 'base-ladder', 'base-plain'], True)],
-    'floor': [storey(['plain', 'vision', 'stowage', 'port', 'plain'], False),
-              storey(['links', 'plain', 'grille', 'plain', 'vision'], False),
-              storey(['port', 'ladder', 'plain', 'stowage', 'plain'], False)],
+    'base': [storey(['plain', 'lights', 'plain', 'stowage', 'plain'], 'base'),
+             storey(['stowage', 'plain', 'pipes', 'plain'], 'base')],
+    'floor': [storey(['plain', 'fins', 'plain', 'plain', 'pipes'], 'floor'),
+              storey(['plain', 'plain', 'plain', 'fins'], 'floor')],
+    'top': [storey(['plain', 'plain', 'louvre', 'plain', 'plain'], 'top'),
+            storey(['plain', 'louvre', 'plain', 'plain'], 'top')],
+    'single': [storey(['plain', 'louvre', 'plain', 'plain'], 'single'),
+               storey(['plain', 'plain', 'louvre', 'plain'], 'single')],
 }
 
 
