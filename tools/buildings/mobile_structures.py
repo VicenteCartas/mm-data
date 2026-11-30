@@ -35,7 +35,7 @@ from theme_kits import LEVEL, W
 KIT = 'mobile-structure'
 PLATE = 'structures/turret/turret-paint'  # The armed hexes' turrets wear it too: hull and turrets match.
 MATTE = 'structures/common/matte-steel'
-DECK = 'structures/common/worn-diamond-plate'
+DECK = MATTE  # Plain steel plates: diamond plate glares nearly white in the battle view's sun.
 HAZARD = 'structures/common/hazard-stripes'
 SLATS = h.SLATS
 OLIVE = (1.0, 1.0, 1.0)  # The hull's paint as the turrets' material holds it: the building's tint multiplies it.
@@ -396,9 +396,10 @@ def storey(bays, role):
     return result
 
 
-ROOFS = {'deck': {'material': DECK, 'repeat': 12.0, 'inset': SEAM, 'heights': [DECK_Z],
-                  'runs': [k.run(['edge-plain', 'edge-plain', 'edge-rail', 'edge-plain', 'edge-lamp'], PLANAR,
-                                 round_piece='edge-corner', seam='roof-seam')]}}
+DECK_RUN = k.run(['edge-plain', 'edge-plain', 'edge-rail', 'edge-plain', 'edge-lamp'], PLANAR, round_piece='edge-corner',
+                 seam='roof-seam')
+DECK_RUN['seam']['deck'] = True  # A flat strip of deck: it stops where the deck does at a wall (BayKit.Stretch#deck).
+ROOFS = {'deck': {'material': DECK, 'repeat': 12.0, 'inset': SEAM, 'heights': [DECK_Z], 'runs': [DECK_RUN]}}
 VARIANT = {
     'name': 'default', 'roof': 'deck', 'lone': k.LONE, 'bandEnd': 1.75, 'varyBays': True,
     'cornerRadius': ROUND, 'cornerSegments': 1,

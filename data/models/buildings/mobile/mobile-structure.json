@@ -4,7 +4,7 @@
   "shared": {"planar": {"structures/turret/turret-paint": 12.0}, "bay": 24.0},
   "roofs": {
     "deck": {
-      "material": "structures/common/worn-diamond-plate",
+      "material": "structures/common/matte-steel",
       "repeat": 12.0,
       "inset": 9.0,
       "heights": [0.3],
@@ -12,7 +12,7 @@
         {
           "bays": ["edge-plain", "edge-plain", "edge-rail", "edge-plain", "edge-lamp"],
           "round": {"piece": "edge-corner", "length": 6.0},
-          "seam": {"piece": "roof-seam", "length": 24.0}
+          "seam": {"piece": "roof-seam", "length": 24.0, "deck": true}
         }
       ]
     }
