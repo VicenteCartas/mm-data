@@ -5,9 +5,10 @@ of its own, `mobile-structure-pieces`, `mobile-tracks` and `mobile-jets`).
 Writes data/models/buildings/mobile/mobile-structure-pieces.glb and mobile-structure.json, a bays kit (GeneratedKit,
 BayKit) drawn for a mobile structure of any type and class, and two board objects the game stands under each of its
 hexes (BoardFeatures#mobile), turned to its facing (+Y the front): data/models/board/scenery/military/mobile-tracks.glb,
-a tracked one's undercarriage, its two lowest levels (an armoured belly over two track runs in skirts), and
-mobile-jets.glb, an airborne VTOL one's lift jets, one level (a ducted lift fan and three thrusters under a belly). A
-vessel moves on nothing drawn.
+a tracked one's undercarriage, its two lowest levels (a truck of two track runs in skirts, turning under a king-pin
+mount), and mobile-jets.glb, an airborne VTOL one's lift jets, one level (a ducted lift fan and three thrusters, each on
+a mount of its own). Their mounts meet the body within SAFE of the hex's middle, under it whatever its outline. A vessel
+moves on nothing drawn.
 
 The body is a hull, not a building: one armour plate a bay, bolted over a dark backing between the hull's rails; a heavy
 armour belt along its lowest storey; vision blocks, shuttered firing ports, engine grilles, stowage bins, spare track
@@ -48,7 +49,6 @@ SEAM = 4.8  # How far in from a module's walls its roof's armoured edge runs: th
 ROUND = 6.0  # A chamfered corner's facet piece, stretched to each facet.
 PLANAR = {PLATE: 12.0}
 MILITARY = k.DATA/'models/board/scenery/military'
-HEX_R = 41.5625  # A hex's corner radius: 83.125 across its corners, 72 across its flats.
 EXHAUST = (1.0, .55, .22)  # A thruster's flame, lit day and night.
 DOWNWASH = (.62, .84, 1.0)  # The lift fan's glow.
 
@@ -173,19 +173,23 @@ def edge(rng, kind, length=W, out=-1.2):
         add('chevron', HAZARD, (1, 1, 1), [(2, -.75, -3.4), (22, -.75, -3.4), (22, .15, -2.66), (2, .15, -2.66)], [(0, 1, 2, 3)])
 
 
-def strut(name, a, b, r, key, colour, detail=False):
-    """A square bar from a to b, r its half width."""
+def strut(name, a, b, r, key, colour, detail=False, sides=4):
+    """A bar from a to b: square, r its half width, open-ended; or round, `sides` sided, r its radius, closed."""
     d = [b[i]-a[i] for i in range(3)]
     n = math.sqrt(sum(v*v for v in d))
     d = [v/n for v in d]
     up = (0, 0, 1) if abs(d[2]) < .9 else (1, 0, 0)
     s = (d[1]*up[2]-d[2]*up[1], d[2]*up[0]-d[0]*up[2], d[0]*up[1]-d[1]*up[0])
     m = math.sqrt(sum(v*v for v in s))
-    s = [v/m*r for v in s]
+    s = [v/m for v in s]
     t = [(d[1]*s[2]-d[2]*s[1]), (d[2]*s[0]-d[0]*s[2]), (d[0]*s[1]-d[1]*s[0])]
-    offsets = [tuple(s[i]*p+t[i]*q for i in range(3)) for p, q in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+    reach, start = (r*math.sqrt(2), math.pi/4) if sides == 4 else (r, 0.0)
+    angles = [start+i*math.tau/sides for i in range(sides)]
+    offsets = [tuple(reach*(s[i]*math.cos(a)+t[i]*math.sin(a)) for i in range(3)) for a in angles]
     verts = [tuple(a[i]+o[i] for i in range(3)) for o in offsets]+[tuple(b[i]+o[i] for i in range(3)) for o in offsets]
-    faces = [(i, (i+1) % 4, (i+1) % 4+4, i+4) for i in range(4)]
+    faces = [(i, (i+1) % sides, (i+1) % sides+sides, i+sides) for i in range(sides)]
+    if sides > 4:
+        faces += [tuple(reversed(range(sides))), tuple(range(sides, 2*sides))]
     add(name, key, colour, verts, faces, detail=detail)
 
 
@@ -337,18 +341,19 @@ def build_kit():
 
 # -- What it moves on ---------------------------------------------------------------------------------
 
-def belly(z0, z1, r0, r1, colour=OLIVE):
-    """A hull's belly under a hex: armour sloping in from the hex's outline at z1 to a smaller hex at z0, closed under."""
-    frustum('hull belly', 0, 0, z0, z1, r0, r1, PLATE, colour, sides=6, cap=False, bottom=False)
-    add('belly plate', MATTE, JOINT, ring(0, 0, z0, r0, 6)[::-1], [tuple(range(6))])
-
+# How far from a hex's middle what meets the body may reach, whatever the hex's outline: an Angled hex's smallest is the
+# hexagon of its noses, two thirds of the way to its sides' middles (KitOutline.NOSE), whose sides stand 20.8 from the
+# middle; toward a side's middle, its corner, there is more room (TOWARD_SIDE). The running gear below may reach past,
+# under the hull's edge, as a tank's tracks do.
+SAFE = 18.0
+TOWARD_SIDE = 16.0  # A mount's middle toward a side's middle: 3.6 round it stays 3.3 inside the nose's two walls.
 
 TRACK_X = 13.0  # Each track run's middle, east and west of the hex's.
 TRACK_HALF = 6.0  # Half a run's width.
 END_Y, END_Z, END_R = 16.0, 11.0, 11.0  # The loop's end wheels' centres and its radius: 22 high, 54 long.
 TRACK_BELT = 1.6
 ROAD_WHEELS = (-9.0, -3.0, 3.0, 9.0)
-CARRIAGE = 36.0  # Two levels: the tracks under the belly, the belly up to the body's foot.
+CARRIAGE = 36.0  # Two levels: the truck, then its king-pin mount up to the body's foot.
 
 
 def loop(radius, arc):
@@ -410,44 +415,63 @@ def track_run(cx, level):
         [(0, 1, 2, 3)])
 
 
+def jack(foot, head, level):
+    """A hydraulic levelling jack from its foot up to its head: its barrel, then its polished rod."""
+    sides = 8 if level == 0 else 5
+    middle = tuple(foot[i]+(head[i]-foot[i])*.55 for i in range(3))
+    strut('jack barrel', foot, middle, 1.3, MATTE, GEAR, sides=sides)
+    strut('jack rod', middle, head, .65, MATTE, PALE, sides=sides)
+
+
 def build_tracks(level):
+    """A tracked structure's undercarriage under a hex, two levels: a truck of two track runs in their skirts, whose
+    bolster bears a slewing ring under the king-pin drum; four levelling jacks; the round flange that meets the body."""
+    sides = 24 if level == 0 else 10
     for cx in (-TRACK_X, TRACK_X):
         track_run(cx, level)
-    cuboid('chassis spine', -TRACK_X+TRACK_HALF+.4, TRACK_X-TRACK_HALF-.4, -END_Y, END_Y, 6, 2*END_R+1, MATTE, DARK, omit='t')
-    belly(2*END_R+1, CARRIAGE, HEX_R*.72, HEX_R*.97)
-    # Towing eyes and a headlight pair at the front of the belly.
-    for x in (-8, 8):
-        cuboid('tow eye', x-1.2, x+1.2, HEX_R*.62, HEX_R*.62+1.6, 2*END_R+1.4, 2*END_R+3.4, MATTE, TRIM, detail=True)
+    deck = 2*END_R+1
+    cuboid('chassis spine', -TRACK_X+TRACK_HALF+.4, TRACK_X-TRACK_HALF-.4, -END_Y, END_Y, 6, deck, MATTE, DARK, omit='b')
+    bolster = deck+2.4
+    cuboid('truck bolster', -TRACK_X-TRACK_HALF-1.2, TRACK_X+TRACK_HALF+1.2, -9, 9, deck, bolster, MATTE, GEAR, omit='b')
+    flange = CARRIAGE-2.4
+    frustum('slewing ring', 0, 0, bolster, bolster+2.2, 15.5, 15.0, MATTE, TRIM, sides=sides)
+    round_prism('king-pin drum', 0, 0, bolster+2.2, flange, 10.5, MATTE, GEAR, sides)
+    round_prism('armour mount flange', 0, 0, flange, CARRIAGE, SAFE-1, PLATE, OLIVE, sides)
+    for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+        jack((sx*17.5, sy*6.5, bolster), (sx*11, sy*11, flange), level)
 
 
 JET_LEVEL = 18.0
-THRUSTERS = 3  # At alternate corners, a vectoring nozzle each.
+FAN = 11.0  # The lift fan's cowl, round the hex's middle.
+THRUSTERS = 3  # Toward alternate sides' middles, a vectoring nozzle each.
 
 
 def build_jets(level):
-    """A VTOL structure's lift jets under a hex: a ducted lift fan in its middle, three thrusters towards alternate corners,
-    their nozzles' flames and the fan's downwash lit."""
+    """A VTOL structure's lift jets under a hex, one level: a ducted lift fan in its middle, hung from the body by its
+    gearbox's flange, and three vectoring thrusters toward alternate sides (TOWARD_SIDE), each in its gimbal on a pylon
+    and pad of its own; their flames and the fan's downwash lit."""
     sides = 18 if level == 0 else 10
-    belly(12.0, JET_LEVEL, HEX_R*.82, HEX_R*.97)
-    # The lift fan: its cowl, its duct's inner wall, the lip between, its hub and blades, its glow below.
-    frustum('fan cowl', 0, 0, 4.0, 12.0, 15.6, 16.8, MATTE, GEAR, sides=sides, cap=False)
-    frustum('fan duct', 0, 0, 4.0, 12.0, 13.8, 13.8, MATTE, DARK, sides=sides, cap=False, inward=True)
-    outer, inner = ring(0, 0, 4.0, 15.6, sides), ring(0, 0, 4.0, 13.8, sides)
+    small = 12 if level == 0 else 8
+    # The lift fan: its cowl, its duct's inner wall and the lip between, its glow below, its fairing up to the gearbox.
+    frustum('fan cowl', 0, 0, 4.0, 11.0, FAN-.6, FAN, MATTE, GEAR, sides=sides, cap=False)
+    frustum('fan duct', 0, 0, 4.0, 11.0, FAN-1.8, FAN-1.8, MATTE, DARK, sides=sides, cap=False, inward=True)
+    outer, inner = ring(0, 0, 4.0, FAN-.6, sides), ring(0, 0, 4.0, FAN-1.8, sides)
     add('fan lip', MATTE, TRIM, outer+inner, [(i, i+sides, (i+1) % sides+sides, (i+1) % sides) for i in range(sides)])
-    round_prism('fan hub', 0, 0, 6.0, 11.5, 3.0, MATTE, DARK, 10 if level == 0 else 6)
-    if level == 0:
-        for i in range(7):
-            a = i*math.tau/7
-            strut('fan blade', (3*math.cos(a), 3*math.sin(a), 8.5), (13.4*math.cos(a), 13.4*math.sin(a), 8.5), .5, MATTE, STEEL_GREY)
-    frustum('fan downwash', 0, 0, .2, 4.0, 9.0, 13.6, MATTE, (1, 1, 1), sides=sides, cap=False, bottom=True, light=DOWNWASH)
-    # The thrusters on their pylons, toward alternate corners.
+    frustum('fan downwash', 0, 0, 0, 4.0, 6.0, FAN-2.0, MATTE, (1, 1, 1), sides=sides, cap=False, bottom=True, light=DOWNWASH)
+    frustum('armour fan fairing', 0, 0, 11.0, 13.6, FAN, 5.6, PLATE, OLIVE, sides=sides, cap=False)
+    round_prism('fan gearbox', 0, 0, 13.6, 16.6, 5.2, MATTE, GEAR, small)
+    round_prism('armour fan mount', 0, 0, 16.6, JET_LEVEL, 8.0, PLATE, OLIVE, small)
     for i in range(THRUSTERS):
-        a = i*math.tau/THRUSTERS
-        cx, cy = 27.5*math.cos(a), 27.5*math.sin(a)
-        strut('thruster pylon', (cx*.62, cy*.62, 12.6), (cx, cy, 12.6), 1.4, MATTE, GEAR)
-        frustum('thruster', cx, cy, 6.5, 13.0, 3.6, 4.6, MATTE, GEAR, sides=12 if level == 0 else 8, cap=False)
-        frustum('nozzle', cx, cy, 5.0, 6.5, 3.0, 3.6, MATTE, DARK, sides=12 if level == 0 else 8, cap=False)
-        frustum('flame', cx, cy, .2, 5.0, .5, 2.8, MATTE, (1, 1, 1), sides=10 if level == 0 else 6, cap=False, light=EXHAUST)
+        a = math.pi/2+i*math.tau/THRUSTERS
+        cx, cy = TOWARD_SIDE*math.cos(a), TOWARD_SIDE*math.sin(a)
+        frustum('thruster', cx, cy, 6.5, 11.6, 3.0, 3.4, MATTE, GEAR, sides=small)
+        frustum('nozzle', cx, cy, 5.0, 6.5, 2.5, 3.0, MATTE, DARK, sides=small, cap=False)
+        frustum('flame', cx, cy, 0, 5.0, .4, 2.3, MATTE, (1, 1, 1), sides=10 if level == 0 else 6, cap=False, light=EXHAUST)
+        round_prism('gimbal ring', cx, cy, 10.4, 11.8, 3.9, MATTE, TRIM, small)
+        round_prism('thruster pylon', cx, cy, 11.8, 16.6, 1.8, MATTE, GEAR, 8 if level == 0 else 6)
+        round_prism('armour thruster pad', cx, cy, 16.6, JET_LEVEL, 3.4, PLATE, OLIVE, small)
+        if level == 0:
+            strut('feed line', (cx*.45, cy*.45, 17.2), (cx*.86, cy*.86, 13.0), .45, MATTE, DARK, sides=6)
 
 
 def write_object(name, build):
