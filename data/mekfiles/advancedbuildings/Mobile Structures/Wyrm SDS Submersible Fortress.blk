@@ -1,0 +1,3095 @@
+# MegaMek Data (C) 2025-2026 by The MegaMek Team is licensed under CC BY-NC-SA 4.0.
+# To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/
+#
+# NOTICE: The MegaMek organization is a non-profit group of volunteers
+# creating free software for the BattleTech community.
+#
+# MechWarrior, BattleMech, `Mech and AeroTech are registered trademarks
+# of The Topps Company, Inc. All Rights Reserved.
+#
+# Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of
+# InMediaRes Productions, LLC.
+#
+# MechWarrior Copyright Microsoft Corporation. MegaMek Data was created under
+# Microsoft's "Game Content Usage Rules"
+# <https://www.xbox.com/en-US/developers/rules> and it is not endorsed by or
+# affiliated with Microsoft.
+
+<UUID>
+299910c2-a7cd-5b86-8e49-d3da65d2711c
+</UUID>
+
+<UnitType>
+MobileStructure
+</UnitType>
+
+<Name>
+Wyrm
+</Name>
+
+<Model>
+SDS Submersible Fortress
+</Model>
+
+<year>
+3072
+</year>
+
+<type>
+IS Level 3
+</type>
+
+<motion_type>
+Submarine
+</motion_type>
+
+<cruiseMP>
+4
+</cruiseMP>
+
+<power_system>
+FUSION
+</power_system>
+
+<operating_range>
+0
+</operating_range>
+
+<building_class>
+2
+</building_class>
+
+<building_type>
+4
+</building_type>
+
+<height>
+10
+</height>
+
+<hex_heights>
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+10
+</hex_heights>
+
+<cf>
+150
+</cf>
+
+<armor>
+150
+</armor>
+
+<coords>
+0.0,0.0,0.0
+1.0,-1.0,0.0
+1.0,0.0,-1.0
+0.0,1.0,-1.0
+2.0,-1.0,-1.0
+2.0,0.0,-2.0
+1.0,1.0,-2.0
+4.0,-2.0,-2.0
+3.0,-1.0,-2.0
+3.0,0.0,-3.0
+2.0,1.0,-3.0
+2.0,2.0,-4.0
+4.0,-1.0,-3.0
+4.0,0.0,-4.0
+3.0,1.0,-4.0
+5.0,-1.0,-4.0
+5.0,0.0,-5.0
+4.0,1.0,-5.0
+</coords>
+
+# 100 officers, 108 crew, 324 gunners, 243 bay personnel, 36 battle armor, 36 marines.
+
+<crew>
+532
+</crew>
+
+# 36 steerage quarters, 356 double-occupancy crew quarters, 50 double-occupancy officer quarters.
+
+<transporters>
+superheavyvehiclebay:1.0:1:1
+superheavyvehiclebay:1.0:1:2
+superheavyvehiclebay:1.0:1:3
+superheavyvehiclebay:1.0:1:4
+heavyvehiclebay:1.0:1:5
+heavyvehiclebay:1.0:0:6
+heavyvehiclebay:1.0:0:7
+heavyvehiclebay:1.0:0:8
+heavyvehiclebay:1.0:1:9
+heavyvehiclebay:1.0:0:10
+heavyvehiclebay:1.0:0:11
+heavyvehiclebay:1.0:0:12
+lightvehiclebay:1.0:1:13
+lightvehiclebay:1.0:1:14
+lightvehiclebay:1.0:1:15
+lightvehiclebay:1.0:1:16
+cargobay:231.5:0:17
+cargobay:134.5:0:18
+cargobay:72.5:0:19
+cargobay:134.5:0:20
+cargobay:269.5:0:21
+cargobay:59.0:0:22
+cargobay:269.5:0:23
+cargobay:285.5:0:24
+cargobay:2.5:0:25
+cargobay:578.5:0:26
+cargobay:2.5:0:27
+cargobay:285.5:0:28
+cargobay:32.5:0:29
+cargobay:107.5:1:30
+cargobay:32.5:0:31
+cargobay:794.5:0:32
+cargobay:137.5:0:33
+cargobay:794.5:0:34
+steeragequarters:180.0:0:35
+crewquarters:560.0:0:36
+crewquarters:560.0:0:37
+crewquarters:560.0:0:38
+crewquarters:560.0:0:39
+crewquarters:252.0:0:40
+1stclassquarters:100.0:0:41
+1stclassquarters:100.0:0:42
+1stclassquarters:100.0:0:43
+1stclassquarters:200.0:0:44
+</transporters>
+
+<building_bay_space>
+0;1,-1,0/0=200.0
+1;1,-1,0/0=200.0
+2;0,1,-1/0=200.0
+3;0,1,-1/0=200.0
+4;1,-1,0/0=100.0
+5;1,-1,0/0=100.0
+6;1,-1,0/0=100.0
+7;1,-1,0/0=100.0
+8;0,1,-1/0=100.0
+9;0,1,-1/0=100.0
+10;0,1,-1/0=100.0
+11;0,1,-1/0=100.0
+12;5,0,-5/0=50.0
+13;5,0,-5/0=50.0
+14;5,0,-5/0=50.0
+15;5,0,-5/0=50.0
+16;0,0,0/0=231.5
+17;1,-1,0/0=134.5
+18;1,0,-1/0=72.5
+19;0,1,-1/0=134.5
+20;2,-1,-1/0=269.5
+21;2,0,-2/0=59.0
+22;1,1,-2/0=269.5
+23;4,-2,-2/0=285.5
+24;3,-1,-2/0=2.5
+25;3,0,-3/0=578.5
+26;2,1,-3/0=2.5
+27;2,2,-4/0=285.5
+28;4,-1,-3/0=32.5
+29;4,0,-4/0=107.5
+30;3,1,-4/0=32.5
+31;5,-1,-4/0=794.5
+32;5,0,-5/0=137.5
+33;4,1,-5/0=794.5
+34;0,0,0/0=180.0
+35;0,0,0/0=560.0
+36;4,-2,-2/0=560.0
+37;3,0,-3/0=560.0
+38;2,2,-4/0=560.0
+39;5,0,-5/0=252.0
+40;0,0,0/0=100.0
+41;4,-2,-2/0=100.0
+42;3,0,-3/0=100.0
+43;2,2,-4/0=200.0
+</building_bay_space>
+
+# The printed door in hex 14 belongs to bay 30 here. The hex has no exterior edge; the door has no placement.
+
+<building_bay_doors>
+1;4,-2,-2/0;0
+2;4,-2,-2/0;1
+5;3,-1,-2/0;0
+3;2,1,-3/0;4
+4;2,2,-4/0;3
+9;2,2,-4/0;4
+13;4,-1,-3/0;1
+14;3,1,-4/0;3
+15;5,-1,-4/0;1
+16;4,1,-5/0;3
+</building_bay_doors>
+
+# The 20 seven-ton unspecified equipment mounts in each of hexes 16 and 18 represent the standard escape pods.
+# The LRT 20s at 13/5 and 15/5 carry the annex's 60 salvos; the record sheet prints 120, but the printed BV
+# counts 60.
+
+<Level 0 0.0,0.0,0.0 Equipment>
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 0.0,0.0,0.0 Equipment>
+
+<Level 4 0.0,0.0,0.0 Equipment>
+LRT 20 (F)
+ISArtemisIV
+LRT 20 (RL)
+ISArtemisIV
+LRT 20 (FL)
+ISArtemisIV
+LRT 20 (F)
+ISArtemisIV
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+ISERLargeLaser (RL)
+ISERLargeLaser (FL)
+ISERLargeLaser (F)
+ISERLargeLaser (RL)
+SRT 6 (FL)
+ISArtemisIV
+SRT 6 (F)
+ISArtemisIV
+SRT 6 (RL)
+ISArtemisIV
+SRT 6 (FL)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (F)
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (F)
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (FL)
+ISLaserAntiMissileSystem (F)
+ISLaserAntiMissileSystem (RL)
+ISLaserAntiMissileSystem (FL)
+ISLaserAntiMissileSystem (F)
+</Level 4 0.0,0.0,0.0 Equipment>
+
+<Level 0 1.0,-1.0,0.0 Equipment>
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 1.0,-1.0,0.0 Equipment>
+
+<Level 4 1.0,-1.0,0.0 Equipment>
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+SRT 6 (F)
+ISArtemisIV
+SRT 6 (FR)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (F)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FL)
+ISLaserAntiMissileSystem (F)
+ISLaserAntiMissileSystem (FR)
+</Level 4 1.0,-1.0,0.0 Equipment>
+
+<Level 9 1.0,-1.0,0.0 Equipment>
+ISArrowIV (ST)
+ISArrowIV (ST)
+ISGaussRifle (ST)
+ISGaussRifle (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+</Level 9 1.0,-1.0,0.0 Equipment>
+
+<Level 0 1.0,0.0,-1.0 Equipment>
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 1.0,0.0,-1.0 Equipment>
+
+<Level 9 1.0,0.0,-1.0 Equipment>
+Naval Laser 55
+</Level 9 1.0,0.0,-1.0 Equipment>
+
+<Level 0 0.0,1.0,-1.0 Equipment>
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 0.0,1.0,-1.0 Equipment>
+
+<Level 4 0.0,1.0,-1.0 Equipment>
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+SRT 6 (R)
+ISArtemisIV
+SRT 6 (RL)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (R)
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (FL)
+ISLaserAntiMissileSystem (R)
+ISLaserAntiMissileSystem (RL)
+</Level 4 0.0,1.0,-1.0 Equipment>
+
+<Level 9 0.0,1.0,-1.0 Equipment>
+ISArrowIV (ST)
+ISArrowIV (ST)
+ISGaussRifle (ST)
+ISGaussRifle (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+</Level 9 0.0,1.0,-1.0 Equipment>
+
+<Level 9 2.0,-1.0,-1.0 Equipment>
+Capital Missile Launcher (Barracuda)
+Capital Missile Launcher (Barracuda)
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+</Level 9 2.0,-1.0,-1.0 Equipment>
+
+<Level 0 2.0,0.0,-2.0 Equipment>
+MASH Equipment:SIZE:11.0
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 2.0,0.0,-2.0 Equipment>
+
+<Level 9 2.0,0.0,-2.0 Equipment>
+Naval Laser 55
+</Level 9 2.0,0.0,-2.0 Equipment>
+
+<Level 9 1.0,1.0,-2.0 Equipment>
+Capital Missile Launcher (Barracuda)
+Capital Missile Launcher (Barracuda)
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+</Level 9 1.0,1.0,-2.0 Equipment>
+
+<Level 0 4.0,-2.0,-2.0 Equipment>
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 4.0,-2.0,-2.0 Equipment>
+
+<Level 4 4.0,-2.0,-2.0 Equipment>
+LRT 20 (F)
+ISArtemisIV
+LRT 20 (FR)
+ISArtemisIV
+LRT 20 (RR)
+ISArtemisIV
+LRT 20 (FL)
+ISArtemisIV
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+ISERLargeLaser (F)
+ISERLargeLaser (FR)
+ISERLargeLaser (RR)
+ISERLargeLaser (FL)
+SRT 6 (F)
+ISArtemisIV
+SRT 6 (FR)
+ISArtemisIV
+SRT 6 (RR)
+ISArtemisIV
+SRT 6 (FL)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (F)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (F)
+ISMediumPulseLaser (FR)
+ISLaserAntiMissileSystem (RR)
+ISLaserAntiMissileSystem (FL)
+ISLaserAntiMissileSystem (F)
+ISLaserAntiMissileSystem (FR)
+</Level 4 4.0,-2.0,-2.0 Equipment>
+
+<Level 9 4.0,-2.0,-2.0 Equipment>
+ISERPPC (ST)
+ISERPPC (ST)
+ISERPPC (ST)
+ISERPPC (ST)
+ISLargeVSPLaser (ST)
+ISLargeVSPLaser (ST)
+</Level 9 4.0,-2.0,-2.0 Equipment>
+
+<Level 9 3.0,-1.0,-2.0 Equipment>
+Capital Missile Launcher (Killer Whale)
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+</Level 9 3.0,-1.0,-2.0 Equipment>
+
+<Level 0 3.0,0.0,-3.0 Equipment>
+Communications Equipment:SIZE:20.0
+FieldKitchen
+FieldKitchen
+FieldKitchen
+</Level 0 3.0,0.0,-3.0 Equipment>
+
+<Level 9 2.0,1.0,-3.0 Equipment>
+Capital Missile Launcher (Killer Whale)
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+Ammo Killer Whale
+</Level 9 2.0,1.0,-3.0 Equipment>
+
+<Level 0 2.0,2.0,-4.0 Equipment>
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Escape Pod (Maritime)
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 2.0,2.0,-4.0 Equipment>
+
+<Level 4 2.0,2.0,-4.0 Equipment>
+LRT 20 (RR)
+ISArtemisIV
+LRT 20 (R)
+ISArtemisIV
+LRT 20 (RL)
+ISArtemisIV
+LRT 20 (FL)
+ISArtemisIV
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+ISERLargeLaser (RR)
+ISERLargeLaser (R)
+ISERLargeLaser (RL)
+ISERLargeLaser (FL)
+SRT 6 (RR)
+ISArtemisIV
+SRT 6 (R)
+ISArtemisIV
+SRT 6 (RL)
+ISArtemisIV
+SRT 6 (FL)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (R)
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (FL)
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (R)
+ISLaserAntiMissileSystem (RL)
+ISLaserAntiMissileSystem (FL)
+ISLaserAntiMissileSystem (RR)
+ISLaserAntiMissileSystem (R)
+</Level 4 2.0,2.0,-4.0 Equipment>
+
+<Level 9 2.0,2.0,-4.0 Equipment>
+ISERPPC (ST)
+ISERPPC (ST)
+ISERPPC (ST)
+ISERPPC (ST)
+ISLargeVSPLaser (ST)
+ISLargeVSPLaser (ST)
+</Level 9 2.0,2.0,-4.0 Equipment>
+
+<Level 0 4.0,-1.0,-3.0 Equipment>
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 4.0,-1.0,-3.0 Equipment>
+
+<Level 4 4.0,-1.0,-3.0 Equipment>
+ISERPPC (FR)
+ISERPPC (FR)
+LRT 20 (FR)
+ISArtemisIV
+LRT 20 (FR)
+ISArtemisIV
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+SRT 6 (FR)
+ISArtemisIV
+SRT 6 (FR)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (FR)
+ISLaserAntiMissileSystem (FR)
+ISLaserAntiMissileSystem (FR)
+ISLaserAntiMissileSystem (FR)
+ISLaserAntiMissileSystem (FR)
+</Level 4 4.0,-1.0,-3.0 Equipment>
+
+<Level 9 4.0,-1.0,-3.0 Equipment>
+Naval Laser 55
+</Level 9 4.0,-1.0,-3.0 Equipment>
+
+<Level 9 4.0,0.0,-4.0 Equipment>
+Tele-operated Missile (Killer Whale-T)
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+Ammo Killer Whale-T
+</Level 9 4.0,0.0,-4.0 Equipment>
+
+<Level 0 3.0,1.0,-4.0 Equipment>
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 3.0,1.0,-4.0 Equipment>
+
+<Level 4 3.0,1.0,-4.0 Equipment>
+ISERPPC (R)
+ISERPPC (R)
+LRT 20 (R)
+ISArtemisIV
+LRT 20 (R)
+ISArtemisIV
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+SRT 6 (R)
+ISArtemisIV
+SRT 6 (R)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (R)
+ISMediumPulseLaser (R)
+ISMediumPulseLaser (R)
+ISMediumPulseLaser (R)
+ISLaserAntiMissileSystem (R)
+ISLaserAntiMissileSystem (R)
+ISLaserAntiMissileSystem (R)
+ISLaserAntiMissileSystem (R)
+</Level 4 3.0,1.0,-4.0 Equipment>
+
+<Level 9 3.0,1.0,-4.0 Equipment>
+Naval Laser 55
+</Level 9 3.0,1.0,-4.0 Equipment>
+
+<Level 0 5.0,-1.0,-4.0 Equipment>
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 5.0,-1.0,-4.0 Equipment>
+
+<Level 4 5.0,-1.0,-4.0 Equipment>
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+SRT 6 (F)
+ISArtemisIV
+SRT 6 (FR)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (F)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (RR)
+ISLaserAntiMissileSystem (F)
+ISLaserAntiMissileSystem (FR)
+</Level 4 5.0,-1.0,-4.0 Equipment>
+
+<Level 9 5.0,-1.0,-4.0 Equipment>
+ISArrowIV (ST)
+ISArrowIV (ST)
+ISGaussRifle (ST)
+ISGaussRifle (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+</Level 9 5.0,-1.0,-4.0 Equipment>
+
+<Level 0 5.0,0.0,-5.0 Equipment>
+ISMobileFieldBase
+ISMobileFieldBase
+Lift Hoist/Arresting Hoist
+Lift Hoist/Arresting Hoist
+Lift Hoist/Arresting Hoist
+Lift Hoist/Arresting Hoist
+</Level 0 5.0,0.0,-5.0 Equipment>
+
+<Level 4 5.0,0.0,-5.0 Equipment>
+LRT 20 (FR)
+ISArtemisIV
+LRT 20 (RR)
+ISArtemisIV
+LRT 20 (R)
+ISArtemisIV
+LRT 20 (FR)
+ISArtemisIV
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+IS Ammo LRTorpedo-20 Artemis-capable
+ISERLargeLaser (RR)
+ISERLargeLaser (R)
+ISERLargeLaser (FR)
+ISERLargeLaser (RR)
+SRT 6 (R)
+ISArtemisIV
+SRT 6 (FR)
+ISArtemisIV
+SRT 6 (RR)
+ISArtemisIV
+SRT 6 (R)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (R)
+ISMediumPulseLaser (FR)
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (R)
+ISLaserAntiMissileSystem (FR)
+ISLaserAntiMissileSystem (RR)
+ISLaserAntiMissileSystem (R)
+ISLaserAntiMissileSystem (FR)
+</Level 4 5.0,0.0,-5.0 Equipment>
+
+<Level 9 5.0,0.0,-5.0 Equipment>
+Building Helipad
+</Level 9 5.0,0.0,-5.0 Equipment>
+
+<Level 0 4.0,1.0,-5.0 Equipment>
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Unspecified Building Equipment:SIZE:7.0
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 4.0,1.0,-5.0 Equipment>
+
+<Level 4 4.0,1.0,-5.0 Equipment>
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS Gauss Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS LB 2-X AC Ammo
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+SRT 6 (RR)
+ISArtemisIV
+SRT 6 (R)
+ISArtemisIV
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+IS Ammo SRTorpedo-6 Artemis-capable
+ISMediumPulseLaser (RL)
+ISMediumPulseLaser (RR)
+ISMediumPulseLaser (R)
+ISMediumPulseLaser (RL)
+ISLaserAntiMissileSystem (RR)
+ISLaserAntiMissileSystem (R)
+</Level 4 4.0,1.0,-5.0 Equipment>
+
+<Level 9 4.0,1.0,-5.0 Equipment>
+ISArrowIV (ST)
+ISArrowIV (ST)
+ISGaussRifle (ST)
+ISGaussRifle (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+ISLBXAC2 (ST)
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+LRM 20 (ST)
+ISArtemisIV
+</Level 9 4.0,1.0,-5.0 Equipment>
+
+<source>
+Jihad Hot Spots: Terra
+</source>

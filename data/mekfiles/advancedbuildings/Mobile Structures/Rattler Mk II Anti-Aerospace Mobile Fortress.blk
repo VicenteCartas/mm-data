@@ -1,0 +1,786 @@
+# MegaMek Data (C) 2025-2026 by The MegaMek Team is licensed under CC BY-NC-SA 4.0.
+# To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/
+#
+# NOTICE: The MegaMek organization is a non-profit group of volunteers
+# creating free software for the BattleTech community.
+#
+# MechWarrior, BattleMech, `Mech and AeroTech are registered trademarks
+# of The Topps Company, Inc. All Rights Reserved.
+#
+# Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of
+# InMediaRes Productions, LLC.
+#
+# MechWarrior Copyright Microsoft Corporation. MegaMek Data was created under
+# Microsoft's "Game Content Usage Rules"
+# <https://www.xbox.com/en-US/developers/rules> and it is not endorsed by or
+# affiliated with Microsoft.
+
+<UUID>
+fc002e9e-f9b5-59b9-aeb6-36776261faf6
+</UUID>
+
+<UnitType>
+MobileStructure
+</UnitType>
+
+<Name>
+Rattler
+</Name>
+
+<Model>
+Mk II Anti-Aerospace Mobile Fortress
+</Model>
+
+<year>
+3072
+</year>
+
+<type>
+IS Level 3
+</type>
+
+<motion_type>
+Tracked
+</motion_type>
+
+<cruiseMP>
+2
+</cruiseMP>
+
+<power_system>
+FUSION
+</power_system>
+
+<operating_range>
+0
+</operating_range>
+
+<building_class>
+2
+</building_class>
+
+<building_type>
+4
+</building_type>
+
+<height>
+5
+</height>
+
+<hex_heights>
+5
+5
+5
+5
+5
+5
+5
+</hex_heights>
+
+<cf>
+150
+</cf>
+
+<armor>
+150
+</armor>
+
+<coords>
+0.0,0.0,0.0
+-1.0,1.0,0.0
+0.0,1.0,-1.0
+1.0,0.0,-1.0
+-1.0,2.0,-1.0
+0.0,2.0,-2.0
+1.0,1.0,-2.0
+</coords>
+
+# 43 officers, 42 crew, 105 gunners, 177 bay personnel.
+
+<crew>
+190
+</crew>
+
+# 24 double-occupancy crew quarters (officers); 98 triple-occupancy steerage quarters.
+
+<transporters>
+lightvehiclebay:1.0:1:1
+lightvehiclebay:1.0:1:2
+lightvehiclebay:1.0:1:3
+lightvehiclebay:1.0:1:4
+infantrybay:1.0:0:5:Jump
+infantrybay:1.0:0:6:Jump
+infantrybay:1.0:0:7:Jump
+infantrybay:1.0:1:8:Jump
+infantrybay:1.0:1:9:Jump
+infantrybay:1.0:0:10:Jump
+cargobay:25.0:0:11
+cargobay:180.0:0:12
+cargobay:89.0:0:13
+cargobay:22.0:0:14
+cargobay:22.0:0:15
+cargobay:15.0:0:16
+cargobay:283.0:0:17
+crewquarters:42.0:0:18
+crewquarters:84.0:0:19
+crewquarters:42.0:0:20
+steeragequarters:60.0:0:21
+steeragequarters:110.0:0:22
+steeragequarters:125.0:0:23
+steeragequarters:70.0:0:24
+steeragequarters:125.0:0:25
+</transporters>
+
+<building_bay_space>
+0;-1,1,0/0=50.0
+1;-1,1,0/0=50.0
+2;0,2,-2/0=50.0
+3;0,2,-2/0=50.0
+4;-1,1,0/0=6.0
+5;-1,1,0/0=6.0
+6;-1,1,0/0=6.0
+7;1,1,-2/0=6.0
+8;1,1,-2/0=6.0
+9;1,1,-2/0=6.0
+10;0,0,0/0=25.0
+11;-1,1,0/0=180.0
+12;0,1,-1/0=89.0
+13;1,0,-1/0=22.0
+14;-1,2,-1/0=22.0
+15;0,2,-2/0=15.0
+16;1,1,-2/0=283.0
+17;-1,1,0/0=42.0
+18;0,1,-1/0=84.0
+19;1,1,-2/0=42.0
+20;0,0,0/0=60.0
+21;-1,1,0/0=110.0
+22;0,1,-1/0=125.0
+23;0,2,-2/0=70.0
+24;1,1,-2/0=125.0
+</building_bay_space>
+
+<building_bay_doors>
+1;0,0,0/0;0
+8;1,0,-1/0;1
+9;1,0,-1/0;2
+2;-1,2,-1/0;4
+3;-1,2,-1/0;5
+4;0,2,-2/0;3
+</building_bay_doors>
+
+# Heat sinks: the annex prints 176 in all but 2 for hex 5, which leaves the hexes 18 short (158). Hex 5 carries
+# the 20 that hex 4, with the same weapons, carries: the hexes then sum to the printed 176.
+# The lift hoist/arresting hoist mounts in hexes 1 and 6 are the sheet's arresting hooks.
+
+<Level 0 0.0,0.0,0.0 Equipment>
+Lift Hoist/Arresting Hoist
+Lift Hoist/Arresting Hoist
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 0.0,0.0,0.0 Equipment>
+
+<Level 1 0.0,0.0,0.0 Equipment>
+Light Machine Gun (F)
+Light Machine Gun (FR)
+IS Light Machine Gun Ammo - Full
+IS Light Machine Gun Ammo - Full
+ISStreakSRM6 (FL)
+ISStreakSRM6 (F)
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+LRM 20 (FR)
+ISArtemisIV
+LRM 20 (FL)
+ISArtemisIV
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+ISHeavyGaussRifle (F)
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (FL)
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+</Level 1 0.0,0.0,0.0 Equipment>
+
+<Level 4 0.0,0.0,0.0 Equipment>
+Sub-Capital Laser /3
+</Level 4 0.0,0.0,0.0 Equipment>
+
+<Level 0 -1.0,1.0,0.0 Equipment>
+Lift Hoist/Arresting Hoist
+Lift Hoist/Arresting Hoist
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 -1.0,1.0,0.0 Equipment>
+
+<Level 1 -1.0,1.0,0.0 Equipment>
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Ammo MG - Full
+IS Ammo MG - Full
+ISAntiMissileSystem (F)
+ISAntiMissileSystem (RL)
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+</Level 1 -1.0,1.0,0.0 Equipment>
+
+<Level 4 -1.0,1.0,0.0 Equipment>
+ISLongTom (ST)
+ISArrowIV (ST)
+ISStreakSRM6 (ST)
+ISStreakSRM6 (ST)
+Machine Gun (ST)
+Machine Gun (ST)
+Machine Gun (ST)
+Machine Gun (ST)
+ISLargePulseLaser (ST)
+ISLargePulseLaser (ST)
+</Level 4 -1.0,1.0,0.0 Equipment>
+
+<Level 0 0.0,1.0,-1.0 Equipment>
+MASH Equipment:SIZE:3.0
+Communications Equipment:SIZE:10.0
+FieldKitchen
+FieldKitchen
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 0.0,1.0,-1.0 Equipment>
+
+<Level 1 0.0,1.0,-1.0 Equipment>
+ISStreakSRM6
+ISStreakSRM6
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+Machine Gun
+Machine Gun
+Machine Gun
+Machine Gun
+IS Ammo MG - Full
+IS Ammo MG - Full
+ISLargePulseLaser
+ISLargePulseLaser
+ISAntiMissileSystem
+ISAntiMissileSystem
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+</Level 1 0.0,1.0,-1.0 Equipment>
+
+<Level 4 0.0,1.0,-1.0 Equipment>
+Sub-Capital Laser /3
+Capital Missile Launcher (Barracuda)
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+</Level 4 0.0,1.0,-1.0 Equipment>
+
+<Level 0 1.0,0.0,-1.0 Equipment>
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 1.0,0.0,-1.0 Equipment>
+
+<Level 1 1.0,0.0,-1.0 Equipment>
+ISStreakSRM6 (F)
+ISStreakSRM6 (FR)
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+Machine Gun (RR)
+Machine Gun (F)
+Machine Gun (FR)
+Machine Gun (RR)
+IS Ammo MG - Full
+IS Ammo MG - Full
+ISLargePulseLaser (F)
+ISLargePulseLaser (FR)
+ISAntiMissileSystem (RR)
+ISAntiMissileSystem (F)
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+</Level 1 1.0,0.0,-1.0 Equipment>
+
+<Level 4 1.0,0.0,-1.0 Equipment>
+Capital Missile Launcher (Barracuda)
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+</Level 4 1.0,0.0,-1.0 Equipment>
+
+<Level 0 -1.0,2.0,-1.0 Equipment>
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 -1.0,2.0,-1.0 Equipment>
+
+<Level 1 -1.0,2.0,-1.0 Equipment>
+ISStreakSRM6 (R)
+ISStreakSRM6 (RL)
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+Machine Gun (FL)
+Machine Gun (R)
+Machine Gun (RL)
+Machine Gun (FL)
+IS Ammo MG - Full
+IS Ammo MG - Full
+ISLargePulseLaser (R)
+ISLargePulseLaser (RL)
+ISAntiMissileSystem (FL)
+ISAntiMissileSystem (R)
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+</Level 1 -1.0,2.0,-1.0 Equipment>
+
+<Level 4 -1.0,2.0,-1.0 Equipment>
+Capital Missile Launcher (Barracuda)
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+Ammo Barracuda
+</Level 4 -1.0,2.0,-1.0 Equipment>
+
+<Level 0 0.0,2.0,-2.0 Equipment>
+Lift Hoist/Arresting Hoist
+Lift Hoist/Arresting Hoist
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 0.0,2.0,-2.0 Equipment>
+
+<Level 1 0.0,2.0,-2.0 Equipment>
+Light Machine Gun (RR)
+Light Machine Gun (R)
+IS Light Machine Gun Ammo - Full
+IS Light Machine Gun Ammo - Full
+ISStreakSRM6 (RL)
+ISStreakSRM6 (RR)
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+LRM 20 (R)
+ISArtemisIV
+LRM 20 (RL)
+ISArtemisIV
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+IS Ammo LRM-20 Artemis-capable
+ISHeavyGaussRifle (RR)
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISHeavyGauss Ammo
+ISAntiMissileSystem (R)
+ISAntiMissileSystem (RL)
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+</Level 1 0.0,2.0,-2.0 Equipment>
+
+<Level 4 0.0,2.0,-2.0 Equipment>
+Sub-Capital Laser /3
+</Level 4 0.0,2.0,-2.0 Equipment>
+
+<Level 0 1.0,1.0,-2.0 Equipment>
+Lift Hoist/Arresting Hoist
+Lift Hoist/Arresting Hoist
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+Heat Sink
+</Level 0 1.0,1.0,-2.0 Equipment>
+
+<Level 1 1.0,1.0,-2.0 Equipment>
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISLongTomAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+ISArrowIVAmmo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Streak SRM 6 Ammo
+IS Ammo MG - Full
+IS Ammo MG - Full
+ISAntiMissileSystem (FR)
+ISAntiMissileSystem (RR)
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+ISAMS Ammo
+</Level 1 1.0,1.0,-2.0 Equipment>
+
+<Level 4 1.0,1.0,-2.0 Equipment>
+ISLongTom (ST)
+ISArrowIV (ST)
+ISStreakSRM6 (ST)
+ISStreakSRM6 (ST)
+Machine Gun (ST)
+Machine Gun (ST)
+Machine Gun (ST)
+Machine Gun (ST)
+ISLargePulseLaser (ST)
+ISLargePulseLaser (ST)
+</Level 4 1.0,1.0,-2.0 Equipment>
+
+<source>
+Jihad Hot Spots: Terra
+</source>
