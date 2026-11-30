@@ -1,0 +1,71 @@
+{
+  "style": "bays",
+  "pieces": "mobile-structure-pieces.glb",
+  "shared": {"planar": {"structures/turret/turret-paint": 12.0}, "bay": 24.0},
+  "roofs": {
+    "deck": {
+      "material": "structures/common/worn-diamond-plate",
+      "repeat": 12.0,
+      "inset": 4.8,
+      "heights": [0.3],
+      "runs": [
+        {
+          "bays": ["edge-plain", "edge-rail", "edge-chevron", "edge-plain", "edge-lamp"],
+          "round": {"piece": "edge-corner", "length": 6.0},
+          "seam": {"piece": "roof-seam", "length": 24.0}
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "default",
+      "roof": "deck",
+      "lone": [[-20.78125, -34.25], [20.78125, -34.25], [20.78125, 34.25], [-20.78125, 34.25]],
+      "bandEnd": 1.75,
+      "varyBays": true,
+      "cornerRadius": 6.0,
+      "cornerSegments": 1,
+      "floors": {"material": "structures/common/matte-steel", "repeat": 12.0, "inset": 2.0, "heights": [0.05]},
+      "fittings": [
+        {"cupola": [[-10, 9, 0]], "deck-grille": [[10, -9, 30]]},
+        {"mast": [[11, 8, 0]], "hatch": [[-11, -8, 0]]},
+        {"deck-grille": [[-10, -9, 30]], "exhausts": [[11, 9, 0]]},
+        {"dome": [[-11, 9, 0]], "aerial": [[12, -10, 0]], "hatch": [[3, -13, 0]]},
+        {"crates": [[10, 10, 0]], "searchlight": [[-11, -9, 0]]},
+        {"cupola": [[11, -9, 0]], "aerial": [[-12, 10, 0]]}
+      ],
+      "base": [
+        {
+          "bays": ["base-plain", "base-lights", "base-links", "base-plain", "base-grille"],
+          "entrance": "base-hatch",
+          "round": {"piece": "corner-base", "length": 6.0},
+          "joints": {"start": "base-joint-start", "end": "base-joint-end", "length": 3.0}
+        },
+        {
+          "bays": ["base-stowage", "base-plain", "base-port", "base-ladder", "base-plain"],
+          "entrance": "base-hatch",
+          "round": {"piece": "corner-base", "length": 6.0},
+          "joints": {"start": "base-joint-start", "end": "base-joint-end", "length": 3.0}
+        }
+      ],
+      "floor": [
+        {
+          "bays": ["plain", "vision", "stowage", "port", "plain"],
+          "round": {"piece": "corner", "length": 6.0},
+          "joints": {"start": "joint-start", "end": "joint-end", "length": 3.0}
+        },
+        {
+          "bays": ["links", "plain", "grille", "plain", "vision"],
+          "round": {"piece": "corner", "length": 6.0},
+          "joints": {"start": "joint-start", "end": "joint-end", "length": 3.0}
+        },
+        {
+          "bays": ["port", "ladder", "plain", "stowage", "plain"],
+          "round": {"piece": "corner", "length": 6.0},
+          "joints": {"start": "joint-start", "end": "joint-end", "length": 3.0}
+        }
+      ]
+    }
+  ]
+}

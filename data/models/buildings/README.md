@@ -9,6 +9,7 @@ class and weight (`TilesetScenery.genericBuilding`), a fuel tank `fuel_tanks/fue
 | `standard/` | `<class>-<weight>.json` and `<class>-<weight>-pieces.glb`: classes `building`, `fortress`, `hangar`; weights `civilian`, `light`, `medium`, `heavy`, `hard`, `castle-brian`. `gun-emplacement-<weight>.glb`: modelled kits, one hex and one level, their deck the roof's lowest surface, in the materials and tints of the wall of their weight | see [Kits](#kits); the gun emplacements are modelled in Blender |
 | `civic/`, `utopia/`, `frontier/`, `imperial/`, `heritage/`, `lunar_habitat/` | a look's kit, `<look>.json` and `<look>-pieces.glb` | see [Kits](#kits) |
 | `fuel_tanks/` | `fuel_tank_<weight>.glb`, modelled connected kits, three levels of detail | `fuel_tanks.py [weight ...]` |
+| `mobile/` | `mobile-structure.json` and its pieces GLB: the body of every mobile structure, whatever its type and class (`BoardFeatures#mobile`). Each hex is a module: joints, seams and chamfered corners. What it moves on is a board object under each hex, turned to its facing: `board/scenery/military/mobile-tracks` (tracked, its two undercarriage levels) and `mobile-jets` (VTOL in flight, one level). A vessel has none | `mobile_structures.py` |
 | `walls/` | wall kits by weight | `walls/README.md` |
 | `authored/`, `debug/` | fixed models with `building_volumes` helpers; `debug/debug-authored.glb` is a two-hex demo (a two-level wing and a four-level tower) | `README-authored.md`, `debug_authored.py` |
 | `fittings/` | `aviation-light.glb` | `aviation_light.py` |
@@ -249,6 +250,7 @@ A kit's variants and roofs are those its JSON lists.
 | `imperial/imperial` | bays | `imperial_kit.py`; its far level `far_levels.py` |
 | `heritage/heritage` | bays | `heritage_kit.py`; its far level `far_levels.py` |
 | `lunar_habitat/lunar_habitat` | habitat | the JSON alone; its pieces GLB's far round fittings `lunar_habitat_far.py` |
+| `mobile/mobile-structure` | bays | `mobile_structures.py`; no far hull yet |
 
 Every surface is a board material (Material Maker projects in `tools/materials/structures/`).
 
