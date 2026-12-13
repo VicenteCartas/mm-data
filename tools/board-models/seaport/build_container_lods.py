@@ -1,6 +1,6 @@
 """Build the container family from one detailed prop and the existing yard placements.
 
-Individual props keep detailed LOD0 hardware and recessed LOD1 panels. Yard
+Individual props keep their authored distance switches and hardware. Yard
 compositions use simpler rail profiles with baked hardware at every level, so
 their triangle budgets apply to the whole composition. LOD2 uses flat box faces.
 The shared bake contains colour/normals/ORM, never directional lighting.
@@ -345,6 +345,14 @@ def door_seam(model):
     return mesh.model('container', model['materials'])
 
 
+def prop_levels(path):
+    """The scenery LOD pass can skip levels and leave inactive groups in the file."""
+    data = path.read_bytes()
+    document = json.loads(data[20:20 + int.from_bytes(data[12:16], 'little')])
+    roots = document['scenes'][document.get('scene', 0)]['nodes']
+    return sorted(int(document['nodes'][i]['name'].rsplit('-lod', 1)[1]) for i in roots)
+
+
 def build(output):
     source = [read_glb(HERE / 'source/container.glb', level) for level in (0, 1)]
     for model in source:
@@ -353,6 +361,7 @@ def build(output):
                 texture['filename'] = '../../../textures/structures/common/' + Path(texture['filename']).name
     source[0] = near_model(*source)
     source[0] = door_seam(source[0])
+    source[1] = door_seam(source[1])
     placements = json.loads((HERE / 'container-placements.json').read_text())
     layouts = json.loads((ROOT / 'data/models/board/scenery/layouts.json').read_text())
     materials = source[0]['materials'] + [{'id': 'containers-far', 'diffuse': [1, 1, 1],
@@ -364,14 +373,20 @@ def build(output):
     for name, boxes in placements.items():
         composition = f'yard/{name}' in layouts
         roofs = {tuple(box['center'][:2]): box['center'][2] for box in boxes if '+z' in box['faces']}
-        original = read_glb(YARD / f'{name}.glb')
-        other_materials = [m for m in original['materials'] if not m['id'].startswith('containers')]
-        levels, counts = {}, []
-        for level in range(3):
-            detailed = level == 0 and not composition
+        path = YARD / f'{name}.glb'
+        original = read_glb(path)
+        levels = {}
+        for level in range(3) if composition else prop_levels(path):
+            template = original if composition or level == 0 else read_glb(path, level)
+            parts = [] if composition else list(primitives(template))
+            surfaces = {mat for mat, *_ in parts if mat.startswith('containers')}
+            if level and surfaces == {'containers'}:
+                # The smallest props have a hand-checked box per paint slot at the final switch.
+                levels[level] = template
+                continue
+            detailed = 'containers-steel' in surfaces
             mesh = Mesh()
-            # Machinery is independent of container detail and is preserved exactly.
-            for material, vertices, slots, triangles in primitives(original):
+            for material, vertices, slots, triangles in parts:
                 if not material.startswith('containers'):
                     mesh.add(material, vertices, slots, triangles)
             for box in boxes:
@@ -379,7 +394,8 @@ def build(output):
                 c, s = np.cos(angle), np.sin(angle)
                 rotation = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
                 if detailed:
-                    pieces = list(primitives(source[0]))
+                    # Decimating the frame opens holes at the castings. Use the intact medium shell.
+                    pieces = primitives(source[0 if level == 0 else 1])
                 else:
                     faces = (yard_faces(box, level, rotation, roofs) if composition else
                              (middle_face(f) if level == 1 else far_face(f) for f in box['faces']))
@@ -406,12 +422,15 @@ def build(output):
                     vertices[:, 3:6] = vertices[:, 3:6] @ rotation.T
                     vertices[:, 6:9] = box['colour']
                     mesh.add('containers-far', vertices, np.full(4, box['slot']), triangles)
-            levels[level] = mesh.model(name, materials + other_materials)
-            counts.append({'triangles': sum(len(i)//3 for i in mesh.parts.values()), 'vertices': len(mesh.slots)})
+            levels[level] = mesh.model(name, materials if composition else template['materials'])
             if composition:
                 check_yard_shell(mesh, name, level)
-                assert counts[-1]['triangles'] <= YARD_TRIANGLE_BUDGETS[level], (name, level, counts[-1])
-        assert counts[0]['triangles'] > counts[1]['triangles'] > counts[2]['triangles'], (name, counts)
+        counts = [{'triangles': sum(len(p['indices'])//3 for p in model['meshes'][0]['parts']),
+                   'vertices': len(model['meshes'][0]['vertices'])//12} for model in levels.values()]
+        if composition:
+            for level, count in enumerate(counts):
+                assert count['triangles'] <= YARD_TRIANGLE_BUDGETS[level], (name, level, count)
+        assert all(a['triangles'] > b['triangles'] for a, b in zip(counts, counts[1:])), (name, counts)
         write_glb(output / f'scenery/seaport/yard/{name}.glb', levels=levels, extras=original.get('extras'))
         report[name] = counts
         print(name, [c['triangles'] for c in counts])
