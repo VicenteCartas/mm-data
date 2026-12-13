@@ -7,7 +7,7 @@ The shared bake contains colour/normals/ORM, never directional lighting.
 Run from any directory; --output can stage the models and textures for review.
 """
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import sys
@@ -239,31 +239,73 @@ def middle_face(face):
     return np.concatenate((outer, inner)), np.array(triangles)
 
 
-def yard_face(face, level):
-    """Six/four/two triangles per wall; frames and doors use the shared atlas.
+def yard_faces(box, level, rotation, roofs):
+    """Use stack heights because the placement list omits fully enclosed boxes."""
+    x, y, z = box['center']
+    length, width = FACES['+z'][3]
+    neighbours = set()
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            if i or j:
+                dx, dy = rotation[:2, :2] @ (i * width, j * length)
+                if roofs.get((round(x + dx, 6), round(y + dy, 6)), -1) >= z:
+                    neighbours.add((i, j))
 
-    Near walls retain a recessed panel between the top and bottom rails. Middle
-    walls retain only the top rail. Inset corners meet the adjacent walls, keeping
-    the shell closed without separate corner-post or hardware meshes.
-    """
-    outer, triangles = far_face(face)
-    if level == 2 or face in ('+z', '-z'):
-        return outer, triangles
-    height = FACES[face][3][1]
-    rows = [(0, 0), (.5 / height, .12), (1 - .5 / height, .12), (1, 0)] if level == 0 else [
-        (0, .12), (1 - .5 / height, .12), (1, 0)]
+    for face in box['faces']:
+        outer, triangles = far_face(face)
+        if tuple(outer[0, 3:5]) in neighbours:
+            continue
+        if level == 2 or face in ('+z', '-z'):
+            yield outer, triangles
+        else:
+            yield yard_wall(outer, level, neighbours)
+
+
+def yard_wall(outer, level, neighbours):
+    """Recess each panel to the intersection with the next wall at either end."""
+    normal = outer[0, 3:5]
+    offsets = []
+    for corner in np.sign(outer[:2, :2]):
+        side = corner - normal
+        if tuple(side) not in neighbours and tuple(corner) in neighbours:
+            offsets.append(np.zeros(2))      # Diagonal stacks touch along the entire post.
+        elif tuple(side) not in neighbours:
+            offsets.append(corner)           # Outside corner: shorten both walls.
+        elif tuple(corner) in neighbours:
+            offsets.append(normal - side)    # Inside corner: extend both walls.
+        else:
+            offsets.append(normal)           # Straight joint: keep the full span.
+
+    # Both ends of every tier meet the full footprint, including at LOD1.
+    rail = .5 / outer[3, 2]
+    rows = [(0, 0), (1 - rail, .12), (1, 0)]
+    if level == 0:
+        rows.insert(1, (rail, .12))
     vertices = []
     for b, inset in rows:
-        for a in (0, 1):
-            vertex = outer[0] + a*(outer[1]-outer[0]) + b*(outer[3]-outer[0])
-            # Recess both coordinates so adjoining face edges coincide.
-            vertex[:2] -= np.sign(vertex[:2]) * inset
+        for a, offset in enumerate(offsets):
+            vertex = outer[a] + b*(outer[3]-outer[0])
+            vertex[:2] -= offset * inset
             vertices.append(vertex)
     triangles = []
     for i in range(len(rows) - 1):
         bottom, top = 2*i, 2*i + 2
         triangles.extend(((bottom, bottom+1, top+1), (bottom, top+1, top)))
     return np.array(vertices), np.array(triangles)
+
+
+def check_yard_shell(mesh, name, level):
+    """Every edge above ground needs an opposite edge, even across paint and UV seams."""
+    points = np.asarray(mesh.vertices, dtype=np.float32).reshape(-1, 12)[:, :3]
+    positions = list(map(tuple, points))
+    edges = Counter()
+    for triangle in np.reshape(mesh.parts['containers-far'], (-1, 3)):
+        a, b, c = (positions[i] for i in triangle)
+        for start, end in ((a, b), (b, c), (c, a)):
+            if start[2] or end[2]:
+                edges[start, end] += 1
+    for (start, end), count in edges.items():
+        assert edges[end, start] == count, (name, level, 'open edge', start, end)
 
 
 def near_model(full, medium):
@@ -321,6 +363,7 @@ def build(output):
     report = {}
     for name, boxes in placements.items():
         composition = f'yard/{name}' in layouts
+        roofs = {tuple(box['center'][:2]): box['center'][2] for box in boxes if '+z' in box['faces']}
         original = read_glb(YARD / f'{name}.glb')
         other_materials = [m for m in original['materials'] if not m['id'].startswith('containers')]
         levels, counts = {}, []
@@ -338,20 +381,15 @@ def build(output):
                 if detailed:
                     pieces = list(primitives(source[0]))
                 else:
-                    pieces = [('containers-far', v, np.zeros(len(v)), t) for f in box['faces']
-                              for v, t in [yard_face(f, level) if composition else
-                                           middle_face(f) if level == 1 else far_face(f)]]
+                    faces = (yard_faces(box, level, rotation, roofs) if composition else
+                             (middle_face(f) if level == 1 else far_face(f) for f in box['faces']))
+                    pieces = [('containers-far', v, None, t) for v, t in faces]
                 for material, vertices, _, triangles in pieces:
                     if detailed:
                         triangles = triangles[visible(triangles, vertices, box['faces'])]
                     if not len(triangles):
                         continue
                     vertices = vertices.copy()
-                    # Inset the body very slightly between neighbours: the frame makes a real joint.
-                    # The ground stays grounded and stack/prop bounds differ by less than one percent.
-                    if name != 'container' and level < 2:
-                        vertices[:, :2] *= .995
-                        vertices[:, 2] = vertices[:, 2] * .99 + (.03 if box['center'][2] > 0 else 0)
                     vertices[:, :3] = vertices[:, :3] @ rotation.T + box['center']
                     vertices[:, 3:6] = vertices[:, 3:6] @ rotation.T
                     painted = material in ('containers', 'containers-far')
@@ -371,6 +409,7 @@ def build(output):
             levels[level] = mesh.model(name, materials + other_materials)
             counts.append({'triangles': sum(len(i)//3 for i in mesh.parts.values()), 'vertices': len(mesh.slots)})
             if composition:
+                check_yard_shell(mesh, name, level)
                 assert counts[-1]['triangles'] <= YARD_TRIANGLE_BUDGETS[level], (name, level, counts[-1])
         assert counts[0]['triangles'] > counts[1]['triangles'] > counts[2]['triangles'], (name, counts)
         write_glb(output / f'scenery/seaport/yard/{name}.glb', levels=levels, extras=original.get('extras'))
