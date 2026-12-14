@@ -18,13 +18,20 @@ for asset, entry in features.items():
         # Three mesh levels and the impostor; a winter variant (`"variant": "snow"`) reads its bare species' file.
         # Entries are keyed by the model's path; its level groups by its own name.
         name = asset.rsplit('/', 1)[-1]
-        assert [lod['node'] for lod in entry['lods']] == [f'{name}-lod{level}' for level in range(4)], asset
+        # Scatter uses a separate -levels file with the original bush's name and no billboard.
+        scatter = asset.startswith('scatter/') and name.endswith('-levels')
+        if scatter:
+            name = name.removesuffix('-levels')
+        count = 3 if scatter else 4
+        assert [lod['node'] for lod in entry['lods']] == [f'{name}-lod{level}' for level in range(count)], asset
         # The alien plants (Mars corals, fungal colonies) may use twice the near budgets.
         if asset.startswith('vegetation/orchard-'):
             budgets = (34000, 10000, 3200, 12)
         elif asset.startswith('crystal/'):
             # Sharp rigid shards: chips only near, then only the tallest shards (build_crystals.py).
             budgets = (600, 500, 320, 220)
+        elif asset.startswith('vegetation/pine'):
+            budgets = (1200, 300, 96, 2)
         elif asset.startswith('vegetation/cactus'):
             budgets = (3600, 950, 420, 12)
         elif asset.startswith('vegetation/tree-dead'):
@@ -58,7 +65,7 @@ for asset in catalog:
         model = read_glb(path)
     heights = [z for mesh in model['meshes'] for z in mesh['vertices'][2::12]]
     # The impostor's quad (level 3) lies flat about the plant's centre until it turns toward the camera.
-    if asset.startswith(('foliage-', 'orchard-')) and level < 3:
+    if asset.startswith(('foliage-', 'orchard-', 'pine-')) and level < 3:
         plant = asset.rsplit('-lod', 1)[0]
         assert abs(min(heights)) < 1e-5, f'Floating plant root: {path}'
         if level == 0:
