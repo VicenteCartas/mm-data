@@ -230,9 +230,9 @@ change at once. Catalogue every new material: a loose one needs its entry to loa
 surface and road.
 
 A loose material repeats edge to edge, so every one of its maps must tile without a seam: what
-leaves the right edge comes back on the left, and the bottom meets the top. The road projects
-build their maps from images in `sources/` (pigment, and the two byte planes of their 16-bit
-height fields); those images tile seamlessly, and an edit to them must keep them so, or every
+leaves the right edge comes back on the left, and the bottom meets the top. The asphalt, dirt
+and gravel projects build their maps from images in `sources/` (pigment and the two byte planes
+of their 16-bit height fields). Keep those images seamless when editing them, or every
 road shows its tile grid. A road's 12 m repeat also keeps its stones and patches from lining up
 into a lattice along the road, which they did at 6 m.
 `tools/materials/roads/road_maps.py` writes the road maps from their sources as the export does,
@@ -252,6 +252,10 @@ and Martian ground. Unlike the other road materials its maps follow the road's c
 U runs across the whole road, kerb to kerb, V along one period, a plain slab's middle at 0 and the X-braced plate's at
 .5, and both are mirror symmetric, as a course may run either way through a hex. Its sources are the asphalt project's
 (pigment and the 16-bit structure fields) plus the emission, cut from a photographic study.
+
+`roads/markings` generates its own fine grain in Material Maker. The renderer masks and tints
+it for lane lines, arrows, stop bars, medians and yellow junction boxes. Edit
+`terrain/surfaces/concrete-ground` for pavement and the exposed concrete base beneath a poured road.
 
 ## Exporting
 

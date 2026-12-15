@@ -1,0 +1,172 @@
+{
+	"connections": [
+		{
+			"from": "Grain",
+			"from_port": 0,
+			"to": "Flecks",
+			"to_port": 0
+		},
+		{
+			"from": "Flecks",
+			"from_port": 0,
+			"to": "Paint",
+			"to_port": 0
+		},
+		{
+			"from": "Paint",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "Roughness",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "Grain",
+			"from_port": 0,
+			"to": "FineRelief",
+			"to_port": 0
+		},
+		{
+			"from": "FineRelief",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "LevelFilm",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 6
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "@Node@2597",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_last_target": "Godot/Godot 4 Standard",
+			"export_paths": {
+				"Godot/Godot 4 Standard": "C:/Projects/megamek/megamek/build/tmp/pavement-check/material/trial/markings"
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.0,
+				"emission_energy": 1.0,
+				"flags_transparent": false,
+				"metallic": 0.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 10.0,
+				"sss": 0.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "Grain",
+			"node_position": {
+				"x": -950.0,
+				"y": -145.0
+			},
+			"parameters": {
+				"size": 10.0
+			},
+			"seed_int": 0,
+			"type": "noise_white"
+		},
+		{
+			"name": "Flecks",
+			"node_position": {
+				"x": -660.0,
+				"y": -360.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.1,
+				"op": 2.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "Paint",
+			"node_position": {
+				"x": -346.0,
+				"y": -360.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.6,
+				"op": 0.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "Roughness",
+			"node_position": {
+				"x": -326.0,
+				"y": -88.0
+			},
+			"parameters": {
+				"color": 0.82
+			},
+			"seed_int": 0,
+			"type": "uniform_greyscale"
+		},
+		{
+			"name": "FineRelief",
+			"node_position": {
+				"x": -326.0,
+				"y": 122.0
+			},
+			"parameters": {
+				"buffer": 0.0,
+				"param2": 0.0,
+				"size": 10.0,
+				"strength": 0.006
+			},
+			"seed_int": 0,
+			"type": "normal_map2"
+		},
+		{
+			"name": "LevelFilm",
+			"node_position": {
+				"x": -326.0,
+				"y": 410.0
+			},
+			"parameters": {
+				"color": 0.5
+			},
+			"seed_int": 0,
+			"type": "uniform_greyscale"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "UklGRsIEAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSJQCAAANoCNteyJJevXrV9HAMpNX7Q9UrMd4gGEea5ksZmYGi3n3AG12ZIzVFT0X4BmrrOXdqqiUUlooyNIJImICmFOsBzh//bn89tcvAK6K1C9SVmbLdb1uM1Y0ZXysX6yVaIx1aRmvObyDqe3OZd3edRt/+PQkGmqR5K945gZIFWIwJFLELu3cv/LMWWPifFry8D0QxFomGoxAjK2Dj374ZtIwjxtd9BN4dcwrksL6lzZvGzg/mxtu+gavDeo0msLNn+xZdX4WN7z2PXyHuo36S5fvP+L8NB1teo/QZoEuNIv7VzVMkvKibwgtFqqhubxnIHFC4id8mwWrv/STbYn/q38Y32Hhzt+8+U0NIOUV96BkqLz04VmJSHwa38jB+PWPPCtRymtuQMlSObhyUmx1GN/Iw/jOvk+tNzuwZGrZ+UPJFlI2kpY2rnEdVTZU9rqCHln3+nSRfITusfObmHwMl43XR7LuyLkVJh9Du0n2vzXbyWSTzGj8l3TIeRh/GV+WTDbJDOBYN0o2UY5Bv0fOfSius/lYCljbuBQlk2iP/YErf9hZ2Uwq+z2u4tN9nWSySA3/FVXUkysHg2YR9HO0JPLsI+uTySA1xq8QIerZD18KmkHQx9ASCObNzTd7tzDfKY4az/9N2vbJpUEXFNo/34lJE6IO9iw3gy4ktKo70JLJwa3eXzS9W4BvV9fhRkz37sj9y5d6NTWl0Pn5DtyQWb1b3fPJzXg1NaTQ0OJO3JDZvQ62bX5pPUFkjhidjh87io6YN0h688NHD7ZIFWIwJFLEWgmfv4wxJfNH9OwzK/t3LlkmGozAse+/BPWJWoPIyU9/2Hhdr3tZp81oODjWL/4AjSV1xyi2XCv6x8bSZBz5v6tKZgdWUDggCAIAABAOAJ0BKjAAMAA+iTiXR6UjoiEx1m34oBEJaQDNT4Ft0Iw9oh2lM+kp/k+T76D/4PuDfyP+lf8zrW/q57AH64GUXt1ktn3N2g+dtggiTsxR3xTs9sJvZesmqgpY3/v2Kmhjv69mkK8cA3X0vN6i6rzEcJM0AG9AUAAA/v3bROMWRrmG0cAg+VxB3i038FPahrpNdn83ZJjAMLspR4+2WyG+7s8LgTRBlYeryOFV/L4aJtywIYmh/G9/C4dvSeKKkFJj5dNz/EjBgl98b+2v3SHj+dfhlJKNKEGeIdmH9l5Q/8cmIMoJXheOZkXjGf4ss/AEP0Vbr1V9zoOl/zYPDjM1IdoRp6CJ2PgWBHPP3JQEYt+ox0Gi2tonK3QDTOigKX6AVB+LyNA972X179dhdKdqdBLlETj56hiwXDzQBBxG8/PW29I5fFv54jMkAcaminjZXUJgL5M3/wa/yHnTbpvyn+f6Hin3Gt3AL+xbWdRogWbffeJ8C/fxhn8h62nOfnCIwNCPQOY4CxcCEbV7Ls7DZyAkNvovEk9qFKtjVR6H7ACKORAjN0igXBfrStn9Cr10KwuelWN/xMF7zIOT8M/jwRkF3JwLrihM5Sj2yfFQ9nrzhzPKxMy5t3YaTx7FbTd1MNB5SAa8DtLsTuM6NGPvBkrWbW2XnC2RFuhLCC4wgsoQoEgAAAA=",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}
