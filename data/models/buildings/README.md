@@ -128,6 +128,7 @@ A roof has the slab fields of `floors`, its own `runs`, and optionally `underlay
 | `under` | one stretch along the whole wall |
 | `planar` | materials textured along the wall's line (units a repeat) |
 | `entrance` | the ground storey's piece in a hub face's first bay and beside the middle of a whole hex's front |
+| `solid` | a windowless piece of the same width for bays blocked by a slope. Without one the kit generates a plain wall panel. |
 | `round`, `shallow` | the stretch at a rounded corner, and the one used where the walls turn less than 75 degrees |
 | `joints` | for a kit of modules, one per hex's storey: `start` and `end` pieces (`length`) where a wall ends its module |
 | `seam` | a roof run's stretch along each joint |
