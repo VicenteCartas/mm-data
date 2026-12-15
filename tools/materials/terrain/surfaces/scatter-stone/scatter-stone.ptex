@@ -927,12 +927,12 @@
       "label": "SurfaceResponse",
       "type": "graph",
       "parameters": {
-        "ReliefPercent": 6.6153311729,
-        "NormalStrength": 1.3,
+        "ReliefPercent": 1.08,
+        "NormalStrength": 0.89,
         "NearCavityStrength": 480,
         "WideCavityStrength": 96.0,
-        "BaseRoughness": 0.73,
-        "RoughnessVariation": 0.08
+        "BaseRoughness": 0.74,
+        "RoughnessVariation": 0.19
       },
       "node_position": {
         "x": 800,
@@ -996,12 +996,12 @@
           "name": "gen_parameters",
           "type": "remote",
           "parameters": {
-            "ReliefPercent": 6.6153311729,
-            "NormalStrength": 1.3,
+            "ReliefPercent": 1.08,
+            "NormalStrength": 0.89,
             "NearCavityStrength": 480,
             "WideCavityStrength": 96.0,
-            "BaseRoughness": 0.73,
-            "RoughnessVariation": 0.08
+            "BaseRoughness": 0.74,
+            "RoughnessVariation": 0.19
           },
           "seed_int": 0,
           "node_position": {
@@ -2881,7 +2881,7 @@
         "y": -650
       },
       "parameters": {
-        "ReliefPercent": 6.6153311729
+        "ReliefPercent": 1.08
       },
       "widgets": [
         {
@@ -2909,7 +2909,7 @@
           "a": 1
         },
         "ao": 1,
-        "depth_scale": 0.2646132469177246,
+        "depth_scale": 0.0432,
         "emission_energy": 1.0,
         "flags_transparent": false,
         "metallic": 0,

@@ -12,8 +12,8 @@ ROCKS = Path(__file__).resolve().parents[2] / 'data/models/board/rocks'
 
 # (joint seed, intersection power). High powers leave narrow bevels on fresh breaks.
 # Jointed blocks keep more sharp edges than the boulders found in stream beds.
-BLOCK = ((143, 52), (246, 21), (280, 9), (17, 46), (53, 32), (121, 13), (407, 65), (170, 29))
-BOULDER = ((104, 7), (137, 48), (122, 9), (163, 33), (92, 17), (69, 62), (6, 6), (7, 24))
+BLOCK = ((392, 16), (339, 22), (269, 9), (120, 31), (325, 40), (121, 13), (407, 65), (282, 34))
+BOULDER = ((111, 15), (478, 27), (122, 9), (541, 18), (92, 17), (484, 38), (6, 6), (7, 24))
 
 
 def variants():
@@ -79,27 +79,35 @@ def refine(points, budgets):
     return reversed(levels)
 
 
-def fallen(points, seed, power):
+def fallen(points, seed, power, block):
     """Tumble a fragment across its joints. A projective taper keeps the hull convex."""
     rng = np.random.default_rng(371 + seed)
     frame, _ = np.linalg.qr(rng.uniform(-1, 1, (3, 3)))
     points = points @ frame
     points[:, 2] += rng.uniform(-.31, .31) * points[:, 1]
-    planes = (rng.uniform(-.21, .21), rng.uniform(-.12, .12), rng.uniform(.015, .16))
+    planes = (rng.uniform(-.21, .21), rng.uniform(-.12, .12), rng.uniform(.04, .225))
     points /= (1 + points @ planes)[:, None]
-    # A joint across the exposed crown leaves a shelf instead of a pyramid tip.
-    dip = points @ (rng.uniform(-.24, .24), rng.uniform(-.24, .24), 1)
-    cut = np.maximum(0, dip / (dip.max() * rng.uniform(.36, .77)))
+    # A ledge along the bedding plane on blocks, a steeper exposed crown on weathered boulders.
+    slope = .24 if block else .5
+    dip = points @ (rng.uniform(-slope, slope), rng.uniform(-.84, .84) * slope, 1)
+    cut = np.maximum(0, dip / (dip.max() * rng.uniform(.56, .92) * (.71 if block else 1)))
     return points / (1 + cut[:, None] ** power) ** (1 / power)
 
 
-def split(points):
+def split(points, power):
     """Break one mass along a steep joint. The smaller half settles and leans away from the cleft."""
-    joint = points @ (-.24, 1, .15) - .16
-    main = points[joint < 0]
-    shard = points[joint > 0].copy()
-    shard[:, 1] += .018 + .11 * shard[:, 2]
-    shard[:, 2] *= .72
+    joint = points @ (-.82, 1, .27) - .235
+
+    def half(mask):
+        # Round the rim back from the split plane, keeping its broad interior flat.
+        origin = points[mask].mean(axis=0)
+        cut = np.maximum(0, 1 - joint / joint[mask].mean())
+        return origin + (points - origin) / (1 + cut[:, None] ** power) ** (1 / power)
+
+    main, shard = half(joint < 0), half(joint > 0)
+    shard[:, 0] -= .032 + .052 * shard[:, 2]
+    shard[:, 1] += .008 + .067 * shard[:, 2]
+    shard[:, 2] *= .84 + .23 * shard[:, 0] - .12 * shard[:, 1]
     # Fit each side separately so the gap stays open even on the last level.
     pieces = np.vstack((main, shard))
     scale = np.ptp(points, axis=0) / np.ptp(pieces, axis=0)
@@ -121,8 +129,8 @@ def weather(levels, near, seed, power):
         grit = np.sin(17 * x + seed + 8 * z) * np.cos(16 * y + 7 * z)
         joint = x * np.cos(angle) + y * np.sin(angle) - offset
         groove = np.exp(-(joint / .066) ** 2)
-        triangles[..., :2] *= (1 + relief * (.031 * grit - .09 * crack))[..., None]
-        z *= 1 + relief * (.041 * grit - .13 * groove + .049 * np.tanh(joint * 18))
+        triangles[..., :2] *= (1 + relief * (.028 * grit - .11 * crack))[..., None]
+        z *= 1 + relief * (.032 * grit - .064 * groove + .088 * np.tanh(joint * 16))
     corners = levels[0].reshape(-1, 3)
     scale = np.ptp(near, axis=0) / np.ptp(corners, axis=0)
     origin = corners.min(axis=0)
@@ -137,24 +145,28 @@ def chip(triangles, seed, power):
     faces = faces.reshape(-1, 3)
     lo, hi = points.min(axis=0), points.max(axis=0)
     for _ in range(18):
-        edges = np.stack((faces, np.roll(faces, -1, axis=1)), axis=-1)
-        a, b = points[edges].transpose(2, 0, 1, 3)
-        # Prefer exposed ridges to buried edges.
-        length = np.linalg.norm(b - a, axis=-1)
-        score = length * (.32 + .5 * (a[..., 2] + b[..., 2]) / hi[2])
-        i, j = np.unravel_index(score.argmax(), score.shape)
-        u, v = edges[i, j]
-        rows, cols = np.where((edges[..., 0] == v) & (edges[..., 1] == u))
-        k, l = rows.item(), cols.item()
+        # Pair the two faces at each edge. Prefer exposed ridges over long diagonals on flat faces.
+        edges = np.stack((faces, np.roll(faces, -1, axis=1)), axis=-1).reshape(-1, 2)
+        pairs = np.lexsort(np.sort(edges, axis=1).T).reshape(-1, 2)
+        a, b, c = points[faces].transpose(1, 0, 2)
+        normals = np.cross(b - a, c - a)
+        areas = np.linalg.norm(normals, axis=1)
+        normals /= areas[:, None]
+        sides = pairs // 3
+        ridge = np.linalg.norm(normals[sides[:, 0]] - normals[sides[:, 1]], axis=1)
+        a, b = points[edges[pairs[:, 0]]].transpose(1, 0, 2)
+        lengths = np.linalg.norm(b - a, axis=1)
+        # Give a narrow bevel only a shallow flake so the two sides cannot fold through each other.
+        reach = np.minimum(.11 * lengths, .29 * areas[sides].min(axis=1) / lengths)
+        score = (.19 * lengths + reach) * (.28 + .5 * (a[:, 2] + b[:, 2]) / hi[2]) * (.72 + ridge)
+        edge = score.argmax()
+        (i, j), (k, l) = (divmod(e, 3) for e in pairs[edge])
+        u, v = faces[i, j], faces[k, l]
         x, y = faces[i, j - 1], faces[k, l - 1]
         direction = points[v] - points[u]
-        normals = np.cross(direction, [points[x] - points[u], points[u] - points[y]])
-        areas = np.linalg.norm(normals, axis=1)
-        normal = (normals / areas[:, None]).sum(axis=0)
+        normal = normals[i] + normals[k]
         normal /= np.linalg.norm(normal)
-        # A narrow bevel can lose only a shallow flake before folding over itself.
-        reach = min(.11 * length[i, j], .3 * areas.min() / length[i, j])
-        cut = rand(-.4, 1) * reach * min(1, power / 12)
+        cut = rand(-.38, 1) * reach[edge] * min(1, power / 12)
         point = points[u] + rand(.32, .68) * direction - cut * normal
         mid = len(points)
         points = np.vstack((points, point.clip(lo, hi)))
@@ -171,14 +183,16 @@ def build(kind, variant, seed, power):
     budgets = [len(part['indices']) // 3 for part in mesh['parts']]
     budgets[0] = 64  # Fit the underlying hull before adding the near-only chips.
     near = np.array(mesh['vertices']).reshape(-1, 12)[mesh['parts'][0]['indices'], :3]
-    fragment = kind == 'block' or power >= 24
     points = fracture(seed, power)
-    if fragment:
-        points = fallen(points, seed, power)
+    if kind == 'boulder':
+        # Abrasion rounds the exposed outer corners before the rock settles.
+        wear = min(1, max(0, (26 - power) / 17))
+        points /= (1 + (.86 * np.linalg.norm(points, axis=1, keepdims=True)) ** 6) ** (wear / 6)
+    points = fallen(points, seed, power, kind == 'block')
     points = (points - points.min(axis=0)) * (np.ptp(near, axis=0) / np.ptp(points, axis=0)) + near.min(axis=0)
     vertices = []
     # The centre of a rough hex gets an odd variant. Leave its support intact.
-    levels = split(points) if variant == 0 else list(refine(points, budgets))
+    levels = split(points, power) if variant == 0 else list(refine(points, budgets))
     levels[0] = chip(levels[0], seed, power)
     weather(levels, near, seed + 38, power)
     for part, triangles in zip(mesh['parts'], levels, strict=True):

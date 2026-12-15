@@ -51,6 +51,8 @@ def chipped(triangles, seed, detail):
     yield points.copy(), faces, loss
     # Fit the low mesh to the finished surface, including the chipped edges.
     fit = np.linalg.lstsq(blend, np.column_stack((points, loss)), rcond=None)[0]
+    # Anchor the fit to the original corners so thin facets don't fold over the neighbouring bevel.
+    fit[:, :3] = .5 * (fit[:, :3] + points[:len(fit)])
     fit[:, 2] = (fit[:, 2] - fit[:, 2].min()) / np.ptp(fit[:, 2])
     # Account for the small loss of silhouette area between coarse corners.
     fit[:, :2] *= 1.009
@@ -99,7 +101,7 @@ def model():
                 points += (x, y, z)
                 if radius < .45:
                     # Tuck the broken slivers into the surface, even on gently falling ground.
-                    points[:, 2] -= (z - .025) * np.clip((.35 - points[:, 2]) / (.35 - z), 0, 1) ** 2.12
+                    points[:, 2] -= (z - .025) * np.clip((.35 - points[:, 2]) / (.35 - z), 0, 1)
                 assert np.linalg.norm(points[:, :2], axis=1).max() <= 1.00001
                 assert points[:, 2].min() >= 0 and points[:, 2].max() <= 1
                 direction = normals(points, faces)
