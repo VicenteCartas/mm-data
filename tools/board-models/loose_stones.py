@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from rocks import BOULDER, ROCKS, fracture, refine, write_glb
+from rocks import ROCKS, fracture, refine, variants, write_glb
 
 
 def unit(vectors):
@@ -39,7 +39,8 @@ def chipped(triangles, seed, detail):
     loss = .055 * gravel + .059 * np.sin(7 * dip + .8 * x) - .16 * notch - .165 * split
     # Break up exposed ridges at a finer scale.
     loss = .69 * loss + .026 * np.sin(15 * x - 21 * y + 3 * np.cos(z * 17))
-    points *= (1 + loss)[:, None]
+    # Keep the large faces of freshly split pieces intact between chips.
+    points *= (1 + loss * .60)[:, None]
     points[:, 2] += .12 * points[:, 0] - rand(-.38, .38) * points[:, 1]
     # Taper a weathered end across the bedding plane.
     points[:, 1] *= rand(.58, .96) * (1 + rand(-.4, .4) * points[:, 0])
@@ -59,7 +60,8 @@ def chipped(triangles, seed, detail):
 
 def normals(points, faces):
     a, b, c = points[faces].transpose(1, 0, 2)
-    face = unit(np.cross(b - a, c - a))
+    # As in BoardShape, weight the normal by both area and corner angle.
+    face = np.cross(b - a, c - a)
     result = np.zeros_like(points)
     for i in range(3):
         u = unit(points[faces[:, (i + 1) % 3]] - points[faces[:, i]])
@@ -69,27 +71,27 @@ def normals(points, faces):
     return unit(result)
 
 
-def pieces(index):
+def pieces(index, seed):
     """All chips fit the culling sphere and straddle both burial depths."""
     rand = np.random.default_rng(230 + index).uniform
-    yield BOULDER[index], 0, 0, 0, rand(.71, .87), 1, 0, 1, 44
+    yield seed, 0, 0, 0, rand(.71, .87), 1, 0, 1, 44
     angle = rand(-np.pi, np.pi)
     for i in range(3 + index % 3):
         angle += rand(.30, .58) if i in (1, 3) else rand(.58, 2.26)
         radius = rand(.21, .31) if i == 0 else rand(.073, .168)
         offset = rand(.87, .997) - radius
         height = radius * rand(1.05, 1.7)
-        yield (index * 31 + i, offset * np.cos(angle), offset * np.sin(angle), .27 - height * .15,
+        yield (seed * 31 + i, offset * np.cos(angle), offset * np.sin(angle), .27 - height * .15,
                radius, height + .06, angle + rand(-1, 1), rand(.61, 1.1), 20 if i == 0 else 12)
 
 
 def model():
     mesh = {'attributes': ['POSITION', 'NORMAL', 'COLOR', 'TEXCOORD0'], 'vertices': [], 'parts': []}
     nodes = []
-    for index in range(8):
+    for kind, index, parent, power in variants():
         batches = [[], []]
-        for seed, x, y, z, radius, height, angle, tone, budget in pieces(index):
-            triangles, = refine(fracture(index % 3 == 1, seed), [budget])
+        for seed, x, y, z, radius, height, angle, tone, budget in pieces(index, parent):
+            triangles, = refine(fracture(seed, power), [budget])
             for lod, (points, faces, breaks) in enumerate(chipped(triangles, seed, 2 if radius > .45 else 1)):
                 points *= (radius, radius, height)
                 cs, sn = np.cos(angle), np.sin(angle)
@@ -108,7 +110,7 @@ def model():
                 for p, n, shade, ao in zip(points, direction, pigment, exposure, strict=True):
                     mesh['vertices'].extend([*p, *n, shade, shade, shade, 1, 0, .33 + .67 * ao])
         for level, batch in enumerate(batches):
-            name = f'loose-{index}-lod{level}'
+            name = f'loose-{kind}-{index}-lod{level}'
             mesh['parts'].append({'id': name, 'type': 'TRIANGLES', 'indices': batch})
             nodes.append({'id': name, 'parts': [{'meshpartid': name, 'materialid': 'geometry'}]})
     return {'meshes': [mesh], 'nodes': nodes, 'materials': [{'id': 'geometry', 'diffuse': [1, 1, 1]}]}
