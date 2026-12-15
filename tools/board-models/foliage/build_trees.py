@@ -124,16 +124,18 @@ DRY = {
 # levels' fewer fronds are wider, to keep the crown's cover.
 PALMS = {
     'palm': dict(seed=31, crown=.76, curve=(.054, .045), trunk=1.03, top=.76, fronds=32, reach=.48, elevations=(83, 6),
-                 sag=(.08, .82), fold=18, width=.32, dead=7, dry=(1.16, .88, .57), cutout='date-palm-frond', natural=True,
+                 sag=(.08, .82), fold=18, width=.43, mid_spread=1.04, dead=7, dry=(1.16, .88, .57),
+                 cutout='date-palm-frond', natural=True,
                  bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                  bark=(.98, .94, .87), leaves=(.901, .94, .863), winter=False),
     'palm-bent': dict(seed=32, crown=.77, curve=(.19, .27), trunk=.71, top=.46, fronds=25, reach=.54,
-                      elevations=(76, 3), sag=(.13, 1.02), fold=-18, width=.34, dead=4, dry=(1.16, .9, .6), natural=True,
+                      elevations=(76, 3), sag=(.13, 1.02), fold=-18, width=.34, mid_spread=1.38, dead=4,
+                      dry=(1.16, .9, .6), natural=True,
                       cutout='palm-frond', bark_role='bark-palm', bark_texture='palm-bark',
                       bark_maps=('albedo', 'normal', 'orm'), bark=(.98, .95, .9), leaves=(.87, .915, .807),
                       winter=False),
     'palm-compact': dict(seed=231, crown=.79, curve=(.015, .029), trunk=.83, top=.58, fronds=27, reach=.45,
-                         elevations=(85, 14), sag=(.07, .66), fold=22, width=.34, dead=5, far_spread=1.42,
+                         elevations=(85, 14), sag=(.07, .66), fold=22, width=.45, dead=5,
                          dry=(1.13, .90, .60), natural=True, cutout='date-palm-frond',
                          bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                          bark=(.98, .95, .89), leaves=(.872, .93, .844), winter=False),
@@ -407,9 +409,10 @@ class Tree:
 
     def surface(self, grid, normals, colors, uvs):
         """Both faces of a canopy grid of rows of points, each cell two triangles a face."""
+        # Both faces share position, foliage normal, tint and UV. Reverse just the winding.
+        ids = [[self.vertex(p, normals[i][j], colors[i][j], uvs[i][j]) for j, p in enumerate(row)]
+               for i, row in enumerate(grid)]
         for face in (1, -1):
-            ids = [[self.vertex(p, normals[i][j], colors[i][j], uvs[i][j]) for j, p in enumerate(row)]
-                   for i, row in enumerate(grid)]
             for i in range(len(grid) - 1):
                 for j in range(len(grid[0]) - 1):
                     a, b, c, d = ids[i][j], ids[i][j + 1], ids[i + 1][j + 1], ids[i + 1][j]
@@ -1073,26 +1076,33 @@ class Tree:
         stem = 1 - self.stem if mirror else self.stem
         edges = (1.0, 0.0) if mirror else (0.0, 1.0)
         rows, normals, colors, uvs = [], [], [], []
+        natural = self.spec.get('natural', False)
+        # A palm's stiff leaf base gives way to a more flexible tip. Keep the same endpoints at every LOD.
+        bend = .38 if natural else 0
         for i in range(segments + 1):
             s = i / segments
+            drop = sag * s * s * (1 - bend + bend * s)
+            slope = sag * s * (2 - 2 * bend + 3 * bend * s)
             point = add(add(add(base, heading, reach * run * s), side, reach * sweep * s * s),
-                        [0, 0, reach * (rise * s - sag * s * s)])
+                        [0, 0, reach * (rise * s - drop)])
             tangent = normalized(add(add([c * run for c in heading], side, 2 * sweep * s),
-                                     [0, 0, rise - 2 * sag * s]))
+                                     [0, 0, rise - slope]))
             up = normalized(cross(tangent, side))
             roll = twist * s
             width = half
-            if self.spec.get('natural') and segments > 1:
+            if natural and segments > 1:
                 width *= .72 + .34 * math.sin(s * 2.7)
             left = add(add(point, side, width * math.cos(fold + roll)), up, width * math.sin(fold + roll))
             right = add(add(point, side, -width * math.cos(fold - roll)), up, width * math.sin(fold - roll))
             row = [[p[0], p[1], max(p[2], .05)] for p in ([left, point, right] if folded else [left, right])]
             rows.append(row)
             # The crown shades as a dome: lit on top, dark beneath and toward the trunk.
-            if self.spec.get('natural'):
+            if natural:
                 # Folded fronds catch light along one side of the rachis. Inner leaflets see less sky.
                 normals.append([normalized(add(normalized(sub(p, centre)), up, .59)) for p in row])
-                colors.append([[c * (.68 + .32 * s ** .8) for c in color]] * len(row))
+                # A single span has no central vertices. Let it carry some of the sunlit middle to the base.
+                light = .84 + .16 * s if segments == 1 else .68 + .32 * s ** .8
+                colors.append([[c * light for c in color]] * len(row))
             else:
                 normals.append([normalized(add(normalized(sub(p, centre)), [0, 0, .5])) for p in row])
                 colors.append([[c * (.8 + .2 * s) for c in color]] * len(row))
@@ -1158,9 +1168,7 @@ class Tree:
                              color[2] * (1 - .23 * age ** 2)]
                 width = level['width']
                 if natural:
-                    width *= 1.19 + .18 * math.sin(phase - k * 4.7)
-                    if spec['cutout'] == 'date-palm-frond':
-                        width *= 1.21
+                    width *= 1 + .16 * math.sin(phase - k * 4.7)
                 self.frond(base, direction, elevation, length, sag, spec['fold'], segments, level['fold'],
                            color, centre, width, sweep, twist, mirror)
         # Dead fronds hang down the trunk under the crown, dry and tan.
@@ -1305,10 +1313,11 @@ def grow(kind, spec, index, thinning):
             level = dict(level, kept=True, **kept)
         if spec.get('natural') and index:
             if index == 1:
-                level = dict(level, fronds=.8, width=1.22)
+                level = dict(level, fronds=.8, width=spec.get('mid_spread', 1.22))
             else:
-                # Dense crowns hide the collar at this size. Spend its triangles on more, narrower fronds.
-                level = dict(level, fronds=.75, width=spec.get('far_spread', 1.61), collar='far_spread' not in spec)
+                # Reuse the hidden collar's triangles. The open date palm still shows its dry skirt.
+                skirt = level['dead'] if spec['cutout'] == 'date-palm-frond' else 0
+                level = dict(level, fronds=.8, width=1.43, collar=False, dead=skirt)
         tree.palm(level, thinning)
     elif kind == 'cactus':
         tree.cactus(CACTUS_LEVELS[index], thinning)
