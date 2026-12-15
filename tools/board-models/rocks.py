@@ -11,7 +11,7 @@ from glb_geometry import read_glb, write_glb
 ROCKS = Path(__file__).resolve().parents[2] / 'data/models/board/rocks'
 
 # Keep a stable seed for each placement variant across all distances.
-BLOCK = (0, 113, 146, 43, 28, 101, 94, 143)
+BLOCK = (143, 246, 280, 17, 53, 121, 407, 170)
 BOULDER = (104, 137, 122, 163, 92, 69, 6, 7)
 
 
@@ -72,16 +72,51 @@ def refine(points, budgets):
     return reversed(levels)
 
 
+def fallen(variant):
+    """Tumbled and tapered sandstone fragments. A projective taper keeps the hull convex."""
+    seed = BLOCK[variant]
+    points = fracture(False, seed)
+    rng = np.random.default_rng(371 + seed)
+    frame, _ = np.linalg.qr(rng.uniform(-1, 1, (3, 3)))
+    points = points @ frame
+    points[:, 2] += rng.uniform(-.31, .31) * points[:, 1]
+    planes = (rng.uniform(-.21, .21), rng.uniform(-.12, .12), rng.uniform(.07, .24))
+    return points / (1 + points @ planes)[:, None]
+
+
+def weather(levels, near, seed):
+    """Erode the same seam on every mesh before restoring the envelope used for placement."""
+    rng = np.random.default_rng(seed + 181)
+    slope_x, slope_y = rng.uniform(-.18, .18), rng.uniform(-.22, .22)
+    depth = rng.uniform(.42, .72) * near[:, 2].max()
+    for triangles in levels:
+        x, y, z = np.moveaxis(triangles, -1, 0)
+        dip = z + slope_x * x + slope_y * y
+        crack = np.exp(-((dip - depth) / .086) ** 2)
+        grit = np.sin(17 * x + seed + 8 * z) * np.cos(16 * y + 7 * z)
+        triangles[..., :2] *= (1 - .095 * crack + .033 * grit)[..., None]
+    corners = levels[0][..., :2].reshape(-1, 2)
+    offset = corners.min(axis=0)
+    scale = np.ptp(near[:, :2], axis=0) / np.ptp(corners, axis=0)
+    for triangles in levels:
+        triangles[..., :2] = (triangles[..., :2] - offset) * scale + near[:, :2].min(axis=0)
+
+
 def build(source, output, block, seed):
-    """Reuse the authored dimensions, triangle counts and node names."""
+    """Preserve the authored bounds and node names at all three detail levels."""
     model = read_glb(source, linear_colors=True)
     mesh = model['meshes'][0]
     budgets = [len(part['indices']) // 3 for part in mesh['parts']]
     near = np.array(mesh['vertices']).reshape(-1, 12)[mesh['parts'][0]['indices'], :3]
-    points = fracture(block, (BLOCK if block else BOULDER)[seed])
+    if block:
+        budgets = [62, 36, 24]
+    points = fallen(seed) if block else fracture(False, BOULDER[seed])
     points = (points - points.min(axis=0)) * (np.ptp(near, axis=0) / np.ptp(points, axis=0)) + near.min(axis=0)
     vertices = []
-    for part, triangles in zip(mesh['parts'], refine(points, budgets), strict=True):
+    levels = list(refine(points, budgets))
+    if block:
+        weather(levels, near, seed)
+    for part, triangles in zip(mesh['parts'], levels, strict=True):
         a, b, c = triangles.transpose(1, 0, 2)
         normals = np.cross(b - a, c - a)
         normals /= np.linalg.norm(normals, axis=1, keepdims=True)
