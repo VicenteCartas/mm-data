@@ -87,9 +87,10 @@ pixels for units and 16 for infantry, so author it where you can but do not expe
 LOD2 sizes: a Mek body 150 to 250 triangles, a weapon 10 to 30, a battle armour suit 40 to 60, an infantry figure 20
 to 40.
 
-## The triangle budget
+## Procedural model budgets
 
-The budget is for the whole unit as drawn: bare body plus every fitted weapon, at each level.
+These targets cover the complete procedural unit with its fitted equipment. An authored body such as the
+[Marauder](../../../tools/unit-models/marauder/README.md) supplies its own indexed levels and can exceed them.
 
 | Level | Whole-unit budget |
 |---|---:|
@@ -99,15 +100,13 @@ The budget is for the whole unit as drawn: bare body plus every fitted weapon, a
 
 - Aim for a LOD0 body under about 4,000 triangles, leaving roughly 1,000 for weapons. The Atlas body is 767
   triangles; the Phoenix Hawk body is 1,824.
-- The exporter refuses a bare body over its level's whole budget: 5,000 for LOD0, 2,000 for a `-lod1` export, 500
-  for a `-lod2` export.
+- The procedural exporter checks each level of a bare body against the corresponding whole-unit budget.
 - A single weapon or equipment piece over 250 triangles prints a `Weapon review:` line during the build. Over 1,000
   the build fails.
-- In the game, a unit whose real loadout goes over budget is still drawn in full. MegaMek writes a `[UnitBudget]`
-  warning to `megamek.log` naming the body and splitting the count between body and weapons. Formations and
-  squadrons are not checked.
-- Each level of a part loads as one mesh with 16-bit indices, so it can hold at most 65,535 vertices, about 21,000
-  flat-shaded triangles. That is a hard technical limit; the budget keeps you far below it.
+- MegaMek draws the entire unit and logs a `[UnitBudget]` warning when adding the loadout takes a body over
+  its target. It skips formations, squadrons and bodies already above the target before assembly.
+- Each level of a part loads as one mesh with 16-bit indices and up to 65,535 vertices.
+  Adjacent triangles can share vertices when their position, normal, colour and UV agree.
 
 The numbers live in `tools/unit_model_geometry.py` (`LOD_TRIANGLE_BUDGETS`), `tools/build_modular_unit_models.py`
 (`EQUIPMENT_TRIANGLE_TARGET`, `EQUIPMENT_TRIANGLE_LIMIT`) and MegaMek's `UnitModelDescriptor.UNIT_TRIANGLE_BUDGETS`.
@@ -116,8 +115,10 @@ The numbers live in `tools/unit_model_geometry.py` (`LOD_TRIANGLE_BUDGETS`), `to
 
 - Author in Python with +x right, +y forward and +z up. The GLB is standard glTF with Y up; the exporter converts on
   the way out and MegaMek converts back. Colours are authored as seen on screen and stored as linear colour.
-- Materials are named by role: `paint` takes the unit's camouflage, `detail` keeps its own colour, and `bark` takes
-  the shared bark texture. Other names are refused. The main 3D board reads glTF roughness/metallic factors,
+- Materials use roles. `paint` takes the unit's camouflage and `detail` keeps its own colour. The `bark` role uses the shared bark texture.
+  The Marauder uses the shared [armour primer](../board/textures/units/armour-primer.tres) under
+  `paint` and separate `authored/` finishes for its unpainted parts.
+  The main 3D board reads glTF roughness/metallic factors,
   optional packed metallic-roughness maps (linear G/B), normal maps and occlusion maps (linear R), all on UV0.
   Its direct reflection uses GGX; ambient reflection approximates the sky and ground, without an environment map.
 - Opaque and alpha-tested materials are supported; double-sided faces duplicate reversed geometry on import.
@@ -130,13 +131,14 @@ rubber, glazing and other small parts, so it remains roughness one / metalness z
 separate surfaces. The generic GLB writer still defaults to roughness one / metalness zero for other callers.
 
 The calibration covers the **Atlas and Warhammer bodies**: a complete rebuild applies that selection to all LODs
-of the reviewed bodies. Other bodies, equipment, troops and vehicles keep the defaults; the camouflage role alone
-does not identify a physical material (it can include clothing). These are artistic starting values, not
-measured scans.
+of the reviewed bodies. The Marauder supplies its own finishes. The remaining procedural models use the defaults.
+A camouflage role can cover several materials including clothing.
 
 ## Rebuilding
 
-Everything in `modular/` is generated. Change the builders or recipes and rebuild; do not hand-edit the output.
+Change builders and recipes at the source. The library build reads an `authoredBody` GLB from
+`modular/bodies/` and regenerates its descriptors. To update the mesh itself, follow the
+[Marauder Blender workflow](../../../tools/unit-models/marauder/README.md#rebuild-and-install) first.
 
 1. From a MegaMek checkout, export the equipment catalog:
    `gradlew :megamek:exportEquipmentModelCatalog -PunitModelDataRoot=<this mm-data folder>`.

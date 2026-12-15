@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 
+from unit_authored_body import AuthoredBody
 from unit_infantry_shapes import (person, infantry_vehicle, TROOP_SCALE, BATTLE_ARMOR_SIZE, elemental, elemental_far,
                                   elemental_ii, elemental_ii_far)
 from unit_model_geometry import Geometry, LOD_TRIANGLE_BUDGETS, sub
@@ -81,9 +82,13 @@ def export_asset(geometry, output, key, kind, family, rig, joints, hardpoints=()
     level_suffix = re.search(r'-lod([0-9]+)$', key)
     level = int(level_suffix.group(1)) if level_suffix else 0
     descriptor = output / (key+'.json')
-    mesh = descriptor.with_name(descriptor.stem + ('' if re.search(r'-lod[0-9]+$', descriptor.stem) else '-lod0') + '.glb')
-    limit = LOD_TRIANGLE_BUDGETS[min(level, len(LOD_TRIANGLE_BUDGETS) - 1)]
-    stats = geometry.export(mesh, key, z_scale=1, bare_unit=kind != 'equipment', paint_uv=True, limit=limit)
+    if isinstance(geometry, AuthoredBody):
+        mesh = descriptor.with_suffix('.glb')
+        stats = geometry.stage(mesh)
+    else:
+        mesh = descriptor.with_name(descriptor.stem + ('' if re.search(r'-lod[0-9]+$', descriptor.stem) else '-lod0') + '.glb')
+        limit = LOD_TRIANGLE_BUDGETS[min(level, len(LOD_TRIANGLE_BUDGETS) - 1)]
+        stats = geometry.export(mesh, key, z_scale=1, bare_unit=kind != 'equipment', paint_uv=True, limit=limit)
     emitters = [{**emitter, 'position': sub(emitter['position'], geometry.pivots[emitter['node']])}
                 for emitter in geometry.emitters]
     locations = {node: node.split('-')[0].split('@')[0] for node in geometry.pivots

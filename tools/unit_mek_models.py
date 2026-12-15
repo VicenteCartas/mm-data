@@ -6,6 +6,7 @@ from math import sqrt
 import json
 import re
 
+from unit_authored_body import AuthoredBody
 from unit_mek_chassis import build_chassis, forward, panel, split_torso_locations, upright
 from unit_model_geometry import Geometry, sub
 from unit_mek_vents import finish_vents
@@ -273,7 +274,7 @@ def calf_exhaust(body, leg):
 
 # Recipe keys that shape the body itself. A variant shares its chassis's body, so it cannot change these.
 BODY_KEYS = {'id', 'hip', 'heldWeapons', 'widthScale', 'bodyScale', 'topology', 'form', 'weightProfile',
-             'ventSpares', 'legBends', 'variants'}
+             'ventSpares', 'legBends', 'variants', 'authoredBody'}
 
 
 def with_variants(recipes):
@@ -315,13 +316,17 @@ def build_meks(recipes, output, export_asset, write_json):
         if shared:
             body, vents, chassis_hardpoints, far_key = built[shared]
         else:
-            body = fallback_body(recipe['topology'], weight)[0] if 'topology' in recipe else build_chassis(recipe, modular=True)
-            if recipe.get('form') == 'airmek':
-                body = air_mek_body()
-            if weight:
-                body = author_fallback(body, weight)
-            split_torso_locations(body)
-            vents = finish_vents(body, recipe.get('ventSpares', 3)) if 'topology' not in recipe and recipe.get('form') != 'airmek' else []
+            if recipe.get('authoredBody'):
+                body = AuthoredBody(recipe['id'])
+                vents = body.vents
+            else:
+                body = fallback_body(recipe['topology'], weight)[0] if 'topology' in recipe else build_chassis(recipe, modular=True)
+                if recipe.get('form') == 'airmek':
+                    body = air_mek_body()
+                if weight:
+                    body = author_fallback(body, weight)
+                split_torso_locations(body)
+                vents = finish_vents(body, recipe.get('ventSpares', 3)) if 'topology' not in recipe and recipe.get('form') != 'airmek' else []
             for location in ('HD', 'CT', 'LT', 'RT'):
                 if not any(node == location for _, node, _ in body.faces):
                     raise ValueError(recipe['id']+': no drawable '+location+' surface')

@@ -263,6 +263,11 @@ tints `structures/common/painted-steel`. Precast retaining walls beside road cut
 `vegetation/hedge-foliage` covers clipped hedges, shrubs and the foliage under flowers.
 `vegetation/dry-grass` supplies the dry grass tufts. The palm cutouts have their own artwork.
 
+The shared [armour primer](units/armour-primer/armour-primer.ptex) is a constrained material for
+paintable unit panels. A model opts in by using the `units/armour-primer` maps on its `paint`
+material. UV0 carries surface grain, wear and exposed metal. MegaMek applies the unit or owner
+camouflage separately.
+
 ## Exporting
 
 From the editor: *File > Export material > Godot > Godot 4 Standard* into the folder in

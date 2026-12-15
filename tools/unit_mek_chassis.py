@@ -415,46 +415,6 @@ def mad_cat(g):
         forward(g, [(-5, 6, 10, side*21, 31), (1, 6, 9.5, side*21, 31)], arm+'@elbow', cut=.35)
 
 
-def marauder(g):
-    # A hunched pod slung ahead of the hips: tall humped back falling to a low pointed nose.
-    g.beam((-9, -3, 29), (9, -3, 29), 8, 8, 'pelvis', 'metal', 6)
-    g.box((0, -3, 32.5), (11, 9, 5), 'CT', 'edge')
-    forward(g, [(-14, 14, 12, 0, 42), (-4, 19, 17, 0, 41.5),
-                (8, 16, 13, 0, 38.5), (18, 7, 6, 0, 35)], 'CT', cut=.55)
-    for side in (-1, 1):
-        vent(g, capped_face(1.5), side*2.7, 2, 31, 34)
-        vent(g, capped_face(-14, rear=True), side*1.8, 1.5, 39, 43, rear=True)
-    for side in (-1, 1):
-        # Glazing lies just above the sloped top of the nose.
-        points = [(side*.5, 9.5, 44.05), (side*3.4, 9.5, 44.05),
-                  (side*1.8, 16.5, 39.5), (side*.5, 16.5, 39.5)]
-        panel(g, list(reversed(points)) if side == -1 else points, 'HD', 'glass')
-    # Dorsal gun pedestal; the long barrel itself belongs to the variant's equipment.
-    g.box((2, -6, 51), (6, 7, 4), 'RT', 'metal')
-    for side, arm, leg, torso in ((-1, 'LA', 'LL', 'LT'), (1, 'RA', 'RL', 'RT')):
-        hip, knee = (side*8.5, -3, 29), (side*11, -10, 21)
-        g.joint(leg, hip, 'pelvis')
-        g.joint(leg+'-shin', knee, leg)
-        g.beam(hip, knee, 7, 8, leg, 'paint')
-        g.beam((side*9, -10, 21), (side*13, -10, 21), 5.5, 5.5, leg+'-shin', 'metal')
-        upright(g, [(4, 6, 7, side*12.5, 0), (12, 8, 10, side*12, -2),
-                    (20.3, 6.5, 8, side*11, -8)], leg+'-shin', cut=.45)
-        g.box((side*12.5, 0, 2.5), (6, 6, 4.5), leg+'-shin', 'metal')
-        toes(g, side*12.5, 0, leg+'-shin', 4.6, 12)
-        g.beam((side*12.5, -2, 1.3), (side*12.5, -9, 1.3), 4, 2.6, leg+'-shin', 'paint', taper=.6)
-        # Armored shoulder housings flank the hump and carry the short upper arms.
-        if g.modular:
-            g.joint(arm, (side*12, -2, 40), 'CT')
-        g.box((side*11, -5, 42), (5, 13, 9), torso, 'edge', .3)
-        g.beam((side*12, -2, 40), (side*21, 1, 33), 6.5, 6.5, arm, 'metal')
-        # Long double-deck forearm pods held low and forward; their muzzles are equipment.
-        forward(g, [(-4, 6, 8, side*21.5, 30.5), (2, 7.5, 10, side*21.5, 30.5),
-                    (16, 7.5, 10, side*21.5, 30.5)], arm+'@forearm', cut=.3)
-        forward(g, [(-4, 6, 8, side*21.5, 30.5), (1, 7.5, 10, side*21.5, 30.5),
-                    (6, 7.5, 10, side*21.5, 30.5)], arm+'@elbow', cut=.3)
-        g.box((side*21.5, 18, 30.5), (6, 4, 6.5), arm+'@hand', 'metal')
-
-
 def archer(g):
     g.box((0, 0, 30), (17, 10, 6), 'pelvis', 'edge')
     g.box((0, 0, 35), (12, 9, 5), 'CT', 'metal')
@@ -2781,7 +2741,7 @@ def build_chassis(recipe, modular=False, far=False):
         x, y, z = recipe['sockets'][location]
         g.joint(location, (x-42, 36-y, z), 'CT')
     builders = {'atlas': atlas, 'locust': locust, 'warhammer': warhammer, 'mad-cat': mad_cat,
-                'marauder': marauder, 'archer': archer, 'mackie': mackie,
+                'archer': archer, 'mackie': mackie,
                 'king-crab': king_crab, 'rifleman': rifleman,
                 'battlemaster': battlemaster, 'panther': panther,
                 'urbanmech': urbanmech,

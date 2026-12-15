@@ -1,0 +1,642 @@
+{
+	"connections": [
+		{
+			"from": "CastingGrain",
+			"from_port": 0,
+			"to": "Mottling",
+			"to_port": 0
+		},
+		{
+			"from": "EnamelBloom",
+			"from_port": 0,
+			"to": "Mottling",
+			"to_port": 1
+		},
+		{
+			"from": "Mottling",
+			"from_port": 0,
+			"to": "Lacquer",
+			"to_port": 0
+		},
+		{
+			"from": "ErodedFlake",
+			"from_port": 0,
+			"to": "Chips",
+			"to_port": 0
+		},
+		{
+			"from": "Chips",
+			"from_port": 0,
+			"to": "ExposedAlloy",
+			"to_port": 0
+		},
+		{
+			"from": "CastingGrain",
+			"from_port": 0,
+			"to": "Steel",
+			"to_port": 0
+		},
+		{
+			"from": "Steel",
+			"from_port": 0,
+			"to": "FieldFinish",
+			"to_port": 0
+		},
+		{
+			"from": "Lacquer",
+			"from_port": 0,
+			"to": "FieldFinish",
+			"to_port": 1
+		},
+		{
+			"from": "ExposedAlloy",
+			"from_port": 0,
+			"to": "FieldFinish",
+			"to_port": 2
+		},
+		{
+			"from": "Mottling",
+			"from_port": 0,
+			"to": "Satin",
+			"to_port": 0
+		},
+		{
+			"from": "ExposedAlloy",
+			"from_port": 0,
+			"to": "ScuffPolish",
+			"to_port": 0
+		},
+		{
+			"from": "Satin",
+			"from_port": 0,
+			"to": "UnevenGloss",
+			"to_port": 0
+		},
+		{
+			"from": "ScuffPolish",
+			"from_port": 0,
+			"to": "UnevenGloss",
+			"to_port": 1
+		},
+		{
+			"from": "CastingGrain",
+			"from_port": 0,
+			"to": "OrangePeel",
+			"to_port": 0
+		},
+		{
+			"from": "OrangePeel",
+			"from_port": 0,
+			"to": "CoatDepth",
+			"to_port": 0
+		},
+		{
+			"from": "ExposedAlloy",
+			"from_port": 0,
+			"to": "CoatDepth",
+			"to_port": 1
+		},
+		{
+			"from": "CoatDepth",
+			"from_port": 0,
+			"to": "ClearcoatTooth",
+			"to_port": 0
+		},
+		{
+			"from": "FieldFinish",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "ExposedAlloy",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 1
+		},
+		{
+			"from": "UnevenGloss",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "ClearcoatTooth",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "Abrasion",
+			"from_port": 0,
+			"to": "PolishedScars",
+			"to_port": 0
+		},
+		{
+			"from": "PolishedScars",
+			"from_port": 0,
+			"to": "ExposedAlloy",
+			"to_port": 1
+		},
+		{
+			"from": "EnamelBloom",
+			"from_port": 0,
+			"to": "WipePattern",
+			"to_port": 0
+		},
+		{
+			"from": "WipePattern",
+			"from_port": 0,
+			"to": "PolishedScars",
+			"to_port": 1
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "_Node_4476",
+	"node_position": {
+		"x": 0.0,
+		"y": 0.0
+	},
+	"nodes": [
+		{
+			"export_last_target": "Godot/Godot 4 Standard",
+			"export_paths": {},
+			"name": "Material",
+			"node_position": {
+				"x": 0.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1.0,
+					"b": 1.0,
+					"g": 1.0,
+					"r": 1.0,
+					"type": "Color"
+				},
+				"ao": 1.0,
+				"depth_scale": 0.5,
+				"emission_energy": 1.0,
+				"flags_transparent": false,
+				"metallic": 1.0,
+				"normal": 1.0,
+				"roughness": 1.0,
+				"size": 10.0,
+				"sss": 1.0
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "EnamelBloom",
+			"node_position": {
+				"x": -1910.0,
+				"y": -1010.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 7.0,
+				"noise": 1.0,
+				"persistence": 0.66,
+				"scale_x": 4.0,
+				"scale_y": 5.0
+			},
+			"seed_int": 0,
+			"type": "fbm"
+		},
+		{
+			"name": "CastingGrain",
+			"node_position": {
+				"x": -1910.0,
+				"y": -495.0
+			},
+			"parameters": {
+				"iterations": 6.0,
+				"persistence": 0.86,
+				"scale_x": 32.0,
+				"scale_y": 32.0
+			},
+			"seed_int": 0,
+			"type": "perlin"
+		},
+		{
+			"name": "ErodedFlake",
+			"node_position": {
+				"x": -1910.0,
+				"y": 0.0
+			},
+			"parameters": {
+				"folds": 0.0,
+				"iterations": 6.0,
+				"noise": 1.0,
+				"persistence": 0.75,
+				"scale_x": 28.0,
+				"scale_y": 24.0
+			},
+			"seed_int": 0,
+			"type": "fbm"
+		},
+		{
+			"name": "Abrasion",
+			"node_position": {
+				"x": -1910.0,
+				"y": 580.0
+			},
+			"parameters": {
+				"angle": 19.0,
+				"layers": 2.0,
+				"length": 0.137,
+				"randomness": 0.49,
+				"waviness": 0.045,
+				"width": 0.1
+			},
+			"seed_int": 0,
+			"type": "scratches"
+		},
+		{
+			"name": "Mottling",
+			"node_position": {
+				"x": -1460.0,
+				"y": -910.0
+			},
+			"parameters": {
+				"amount": 0.28,
+				"blend_type": 0.0
+			},
+			"seed_int": 0,
+			"type": "blend"
+		},
+		{
+			"name": "Lacquer",
+			"node_position": {
+				"x": -965.0,
+				"y": -910.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.625,
+							"g": 0.654999971389771,
+							"pos": 0.22,
+							"r": 0.680000007152557
+						},
+						{
+							"a": 1.0,
+							"b": 0.797999978065491,
+							"g": 0.827000021934509,
+							"pos": 0.39,
+							"r": 0.829999983310699
+						},
+						{
+							"a": 1.0,
+							"b": 0.889999985694885,
+							"g": 0.904999971389771,
+							"pos": 0.56,
+							"r": 0.899999976158142
+						},
+						{
+							"a": 1.0,
+							"b": 0.949999988079071,
+							"g": 0.984000027179718,
+							"pos": 0.78,
+							"r": 0.980000019073486
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "Chips",
+			"node_position": {
+				"x": -1450.0,
+				"y": -90.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.930000007152557,
+							"g": 0.930000007152557,
+							"pos": 0.0,
+							"r": 0.930000007152557
+						},
+						{
+							"a": 1.0,
+							"b": 0.930000007152557,
+							"g": 0.930000007152557,
+							"pos": 0.301,
+							"r": 0.930000007152557
+						},
+						{
+							"a": 1.0,
+							"b": 0.209999993443489,
+							"g": 0.209999993443489,
+							"pos": 0.321,
+							"r": 0.209999993443489
+						},
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 0.337,
+							"r": 0.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 1.0,
+							"r": 0.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "ExposedAlloy",
+			"node_position": {
+				"x": -982.0,
+				"y": 290.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0.0,
+				"default_in2": 0.0,
+				"op": 14.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "Steel",
+			"node_position": {
+				"x": -963.0,
+				"y": -435.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.209999993443489,
+							"g": 0.185000002384186,
+							"pos": 0.0,
+							"r": 0.170000001788139
+						},
+						{
+							"a": 1.0,
+							"b": 0.458999991416931,
+							"g": 0.462000012397766,
+							"pos": 0.52,
+							"r": 0.46000000834465
+						},
+						{
+							"a": 1.0,
+							"b": 0.680000007152557,
+							"g": 0.730000019073486,
+							"pos": 1.0,
+							"r": 0.730000019073486
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "FieldFinish",
+			"node_position": {
+				"x": -483.0,
+				"y": -790.0
+			},
+			"parameters": {
+				"amount": 0.94,
+				"blend_type": 0.0
+			},
+			"seed_int": 0,
+			"type": "blend"
+		},
+		{
+			"name": "Satin",
+			"node_position": {
+				"x": -965.0,
+				"y": 800.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.330000013113022,
+							"g": 0.330000013113022,
+							"pos": 0.0,
+							"r": 0.330000013113022
+						},
+						{
+							"a": 1.0,
+							"b": 0.490000009536743,
+							"g": 0.490000009536743,
+							"pos": 0.42,
+							"r": 0.490000009536743
+						},
+						{
+							"a": 1.0,
+							"b": 0.610000014305115,
+							"g": 0.610000014305115,
+							"pos": 0.72,
+							"r": 0.610000014305115
+						},
+						{
+							"a": 1.0,
+							"b": 0.759999990463257,
+							"g": 0.759999990463257,
+							"pos": 1.0,
+							"r": 0.759999990463257
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "ScuffPolish",
+			"node_position": {
+				"x": -475.0,
+				"y": 278.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.19,
+				"op": 2.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "UnevenGloss",
+			"node_position": {
+				"x": -88.0,
+				"y": 410.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0.0,
+				"default_in2": 0.0,
+				"op": 1.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "OrangePeel",
+			"node_position": {
+				"x": -1415.0,
+				"y": 1160.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 0.379999995231628,
+							"g": 0.379999995231628,
+							"pos": 0.0,
+							"r": 0.379999995231628
+						},
+						{
+							"a": 1.0,
+							"b": 0.620000004768372,
+							"g": 0.620000004768372,
+							"pos": 1.0,
+							"r": 0.620000004768372
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "CoatDepth",
+			"node_position": {
+				"x": -446.0,
+				"y": 1010.0
+			},
+			"parameters": {
+				"clamp": true,
+				"default_in1": 0.0,
+				"default_in2": 0.0,
+				"op": 1.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "ClearcoatTooth",
+			"node_position": {
+				"x": -44.0,
+				"y": 979.0
+			},
+			"parameters": {
+				"param0": 10.0,
+				"param1": 0.048,
+				"param2": 0.0,
+				"param4": 1.0
+			},
+			"seed_int": 0,
+			"type": "normal_map"
+		},
+		{
+			"name": "PolishedScars",
+			"node_position": {
+				"x": -1450.0,
+				"y": 520.0
+			},
+			"parameters": {
+				"clamp": false,
+				"default_in1": 0.0,
+				"default_in2": 0.33,
+				"op": 2.0
+			},
+			"seed_int": 0,
+			"type": "math"
+		},
+		{
+			"name": "WipePattern",
+			"node_position": {
+				"x": -1470.0,
+				"y": -476.0
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1.0,
+							"b": 1.0,
+							"g": 1.0,
+							"pos": 0.0,
+							"r": 1.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.649999976158142,
+							"g": 0.649999976158142,
+							"pos": 0.4,
+							"r": 0.649999976158142
+						},
+						{
+							"a": 1.0,
+							"b": 0.219999998807907,
+							"g": 0.219999998807907,
+							"pos": 0.54,
+							"r": 0.219999998807907
+						},
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 0.61,
+							"r": 0.0
+						},
+						{
+							"a": 1.0,
+							"b": 0.0,
+							"g": 0.0,
+							"pos": 1.0,
+							"r": 0.0
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		}
+	],
+	"parameters": {},
+	"project_thumbnail": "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",
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}
