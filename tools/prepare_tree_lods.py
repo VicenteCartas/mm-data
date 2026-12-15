@@ -10,6 +10,8 @@ import tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from glb_geometry import read_glb, write_glb
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'blender/mm_materials'))
+from tres import read_material
 
 import copy
 import json
@@ -159,6 +161,42 @@ def unlit_mesh(model, name, images):
     return data
 
 
+def surface_map(nodes, links, images, filename, role):
+    """Match GpuMaterialMaps.OCCLUSION. Material Maker puts metallic in ORM blue and leaf transmission in the SSS map."""
+    def sample(path):
+        key = 'data:' + str(path)
+        if key not in images:
+            images[key] = bpy.data.images.load(str(path), check_existing=False)
+            images[key].colorspace_settings.name = 'Non-Color'
+        texture = nodes.new('ShaderNodeTexImage')
+        texture.image = images[key]
+        texture.interpolation = 'Linear'
+        return texture.outputs['Color']
+
+    path = (PLANTS / filename).resolve()
+    orm = sample(path)
+    if not leaf(role) or not path.name.endswith('_orm.png'):
+        return orm
+    material = path.with_name(path.name.removesuffix('_orm.png') + '.tres')
+    if not material.is_file():
+        return orm
+    finish = read_material(material, BOARD / 'textures')
+    channels = nodes.new('ShaderNodeSeparateXYZ')
+    links.new(orm, channels.inputs[0])
+    packed = nodes.new('ShaderNodeCombineXYZ')
+    links.new(channels.outputs[0], packed.inputs[0])
+    links.new(channels.outputs[1], packed.inputs[1])
+    if finish['sss']:
+        scatter = nodes.new('ShaderNodeSeparateXYZ')
+        links.new(sample(finish['sss']), scatter.inputs[0])
+        scale = nodes.new('ShaderNodeMath')
+        scale.operation = 'MULTIPLY'
+        scale.inputs[1].default_value = finish['sss_strength']
+        links.new(scatter.outputs[0], scale.inputs[0])
+        links.new(scale.outputs[0], packed.inputs[2])
+    return packed.outputs[0]
+
+
 def show(data, model, shown, images):
     """The unlit materials of `data` emit `shown` instead of their pigment, on the same cutout texels: 'normal' (the
     world-space normal as 0..1), 'position' (the world-space position times POSITION_SCALE about .5), 'surface' (the
@@ -178,14 +216,8 @@ def show(data, model, shown, images):
             links.new(geometry.outputs['Normal' if shown == 'normal' else 'Position'], scaled.inputs[0])
             links.new(scaled.outputs[0], emission.inputs['Color'])
         elif shown == 'surface' and occlusion.get(role):
-            key = 'data:' + occlusion[role]
-            if key not in images:
-                images[key] = bpy.data.images.load(str(PLANTS / occlusion[role]), check_existing=False)
-                images[key].colorspace_settings.name = 'Non-Color'
-            texture = nodes.new('ShaderNodeTexImage')
-            texture.image = images[key]
-            texture.interpolation = 'Linear'
-            links.new(texture.outputs['Color'], emission.inputs['Color'])
+            surface = surface_map(nodes, links, images, occlusion[role], role)
+            links.new(surface, emission.inputs['Color'])
         else:
             for link in list(emission.inputs['Color'].links):
                 links.remove(link)
