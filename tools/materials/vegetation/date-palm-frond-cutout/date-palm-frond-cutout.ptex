@@ -288,6 +288,83 @@
           },
           "seed": 0,
           "seed_locked": true
+        },
+        {
+          "name": "LeafletGaps",
+          "node_position": {
+            "x": 446,
+            "y": 822
+          },
+          "type": "shader",
+          "parameters": {
+            "arch": 1.52,
+            "groups": 14,
+            "split": 0.147,
+            "phase": 1.3
+          },
+          "shader_model": {
+            "name": "Leaflet gaps",
+            "code": "",
+            "global": "",
+            "instance": "float leaflet_mask_$name(vec2 p, float groups, float split, float arch, float seed) {\n    // Pinnae sweep towards the apex. Keep the midrib whole and open irregular gaps from the outside in.\n    float wing = abs(p.x - 0.5);\n    float row = p.y + wing * (0.16 + arch * (1.0 - p.y)) - 0.36 * wing * wing;\n    float line = groups * row + seed + step(0.5, p.x) * 7.61;\n    float j = floor(line);\n    vec3 hash = fract((j + seed) * vec3(0.17131, 0.19723, 0.13619));\n    hash = fract(hash * (dot(hash.yzx, hash.zxy + 13.47) + 2.43));\n    float offset = fract(line) - (0.27 + hash.x * 0.45);\n    float rib = 0.015 + 0.092 * hash.y * hash.y;\n    float spread = smoothstep(rib, rib + 0.13, wing);\n    float width = spread * split * (0.53 + 0.47 * hash.z);\n    float feather = smoothstep(width - 0.018, width + 0.018, abs(offset));\n    return $alpha(p) * mix(1.0, feather, smoothstep(0.0, 0.018, width));\n}\n",
+            "inputs": [
+              {
+                "name": "alpha",
+                "type": "f",
+                "label": "Coverage",
+                "function": true,
+                "default": "1.0"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "arch",
+                "label": "Leaflet angle",
+                "control": "None",
+                "type": "float",
+                "default": 1.52,
+                "min": 0,
+                "max": 1.8,
+                "step": 0.01
+              },
+              {
+                "name": "groups",
+                "label": "Leaflet groups",
+                "control": "None",
+                "type": "float",
+                "default": 14,
+                "min": 6,
+                "max": 32,
+                "step": 1
+              },
+              {
+                "name": "split",
+                "label": "Separation",
+                "control": "None",
+                "type": "float",
+                "default": 0.147,
+                "min": 0,
+                "max": 0.26,
+                "step": 0.01
+              },
+              {
+                "name": "phase",
+                "label": "Variation",
+                "control": "None",
+                "type": "float",
+                "default": 1.3,
+                "min": 0,
+                "max": 8,
+                "step": 0.01
+              }
+            ],
+            "outputs": [
+              {
+                "type": "f",
+                "f": "leaflet_mask_$name($uv, $groups, $split, $arch, $phase)"
+              }
+            ]
+          }
         }
       ],
       "connections": [
@@ -340,12 +417,6 @@
           "to_port": 0
         },
         {
-          "from": "SourceChannels",
-          "from_port": 3,
-          "to": "CoverageBias",
-          "to_port": 0
-        },
-        {
           "from": "PigmentChannels",
           "from_port": 0,
           "to": "Packed",
@@ -373,6 +444,18 @@
           "from": "Packed",
           "from_port": 0,
           "to": "gen_outputs",
+          "to_port": 0
+        },
+        {
+          "from": "SourceChannels",
+          "from_port": 3,
+          "to": "LeafletGaps",
+          "to_port": 0
+        },
+        {
+          "from": "LeafletGaps",
+          "from_port": 0,
+          "to": "CoverageBias",
           "to_port": 0
         }
       ]
@@ -749,7 +832,7 @@
         "CavityStrength": 1.8,
         "CavityFloor": 0.65,
         "BaseRoughness": 0.76,
-        "Transmission": 0.38,
+        "Transmission": 0.43,
         "GreenRoughness": 0.15,
         "DarkRoughness": 0.1
       },
@@ -809,7 +892,7 @@
             "CavityStrength": 1.8,
             "CavityFloor": 0.65,
             "BaseRoughness": 0.76,
-            "Transmission": 0.38,
+            "Transmission": 0.43,
             "GreenRoughness": 0.15,
             "DarkRoughness": 0.1
           },

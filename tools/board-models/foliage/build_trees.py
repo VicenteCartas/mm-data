@@ -123,21 +123,21 @@ DRY = {
 # reach, dead fronds hanging under the crown and their tint. palm is a date palm, palm-bent a coconut palm. The far
 # levels' fewer fronds are wider, to keep the crown's cover.
 PALMS = {
-    'palm': dict(seed=31, crown=.78, curve=(.035, .055), trunk=.92, top=.62, fronds=29, reach=.47, elevations=(83, 6),
+    'palm': dict(seed=31, crown=.76, curve=(.054, .045), trunk=1.03, top=.76, fronds=32, reach=.48, elevations=(83, 6),
                  sag=(.08, .82), fold=18, width=.32, dead=7, dry=(1.16, .88, .57), cutout='date-palm-frond', natural=True,
                  bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                  bark=(.98, .94, .87), leaves=(.901, .94, .863), winter=False),
-    'palm-bent': dict(seed=32, crown=.8, curve=(.19, .27), trunk=.63, top=.40, fronds=23, reach=.52,
+    'palm-bent': dict(seed=32, crown=.77, curve=(.19, .27), trunk=.71, top=.46, fronds=25, reach=.54,
                       elevations=(76, 3), sag=(.13, 1.02), fold=-18, width=.34, dead=4, dry=(1.16, .9, .6), natural=True,
                       cutout='palm-frond', bark_role='bark-palm', bark_texture='palm-bark',
                       bark_maps=('albedo', 'normal', 'orm'), bark=(.98, .95, .9), leaves=(.87, .915, .807),
                       winter=False),
-    'palm-compact': dict(seed=231, crown=.82, curve=(.012, .028), trunk=.72, top=.45, fronds=25, reach=.44,
-                         elevations=(85, 14), sag=(.07, .66), fold=22, width=.34, dead=5,
+    'palm-compact': dict(seed=231, crown=.79, curve=(.015, .029), trunk=.83, top=.58, fronds=27, reach=.45,
+                         elevations=(85, 14), sag=(.07, .66), fold=22, width=.34, dead=5, far_spread=1.42,
                          dry=(1.13, .90, .60), natural=True, cutout='date-palm-frond',
                          bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
                          bark=(.98, .95, .89), leaves=(.872, .93, .844), winter=False),
-    'palm-arching': dict(seed=232, crown=.79, curve=(-.08, .10), trunk=.70, top=.44, fronds=27, reach=.43,
+    'palm-arching': dict(seed=232, crown=.77, curve=(-.08, .10), trunk=.73, top=.53, fronds=29, reach=.45,
                          elevations=(80, 5), sag=(.12, .94), fold=-12, width=.35, dead=4,
                          dry=(1.16, .90, .62), natural=True, cutout='palm-frond',
                          bark_role='bark-palm', bark_texture='palm-bark', bark_maps=('albedo', 'normal', 'orm'),
@@ -159,17 +159,17 @@ PALM_LEVELS = (dict(fronds=1, segments=3, fold=True, dead=1, sides=8, rings=10, 
 # cactus-old a many-armed veteran (`scatter`: its arms' uneven turn about the column); cactus-organ an organ pipe
 # cactus, whose `stems` rise together from one foot instead of a column.
 CACTI = {
-    'cactus': dict(seed=41, trunk=1.02, arms=5, arm=.67, heights=(.23, .61), reach=(5.5, 8.5), around=3, flowers=False,
-                   bark=(.94, .98, .93), weather=.65, tilt=2.2),
-    'cactus-flowers': dict(seed=42, trunk=.96, arms=4, arm=.72, heights=(.26, .60), reach=(5.3, 8.1), around=3, flowers=True,
-                           bark=(.96, .98, .94), weather=.45, tilt=1.5),
-    'cactus-young': dict(seed=43, trunk=.98, arms=4, arm=.66, heights=(.25, .53), reach=(4.3, 6.8), around=3, flowers=False,
-                         bark=(.91, .98, .94), weather=.2, tilt=1.7),
-    'cactus-old': dict(seed=44, trunk=1.22, arms=6, arm=.63, heights=(.18, .65), reach=(6.5, 9.2), forks=2,
+    'cactus': dict(seed=41, trunk=1.17, arms=4, arm=.72, heights=(.24, .66), reach=(4.8, 8.1), around=3, flowers=False,
+                   bark=(.94, .98, .93), weather=.72, tilt=5.3, gnarl=.21),
+    'cactus-flowers': dict(seed=42, trunk=1.05, arms=4, arm=.75, heights=(.24, .68), reach=(4.6, 8.5), around=3, flowers=True,
+                           bark=(.96, .98, .94), weather=.48, tilt=5.6, gnarl=.32),
+    'cactus-young': dict(seed=43, trunk=.97, arms=3, arm=.73, heights=(.33, .58), reach=(3.5, 5.9), around=3, flowers=False,
+                         bark=(.91, .98, .94), weather=.32, tilt=6.1, gnarl=.27),
+    'cactus-old': dict(seed=44, trunk=1.36, arms=6, arm=.67, heights=(.12, .61), reach=(4.3, 9), forks=2,
                        scatter=.24, around=3, flowers=False,
-                       bark=(.98, .96, .89), weather=1, tilt=3.0),
+                       bark=(.98, .96, .89), weather=1, tilt=7.1, gnarl=.43),
     'cactus-organ': dict(seed=45, trunk=.86, arms=0, arm=.7, heights=(.3, .6), around=2, flowers=False,
-                         bark=(.91, .97, .93), weather=.5, tilt=2, stems=9),
+                         bark=(.91, .97, .93), weather=.56, tilt=5.3, gnarl=.32, stems=9),
 }
 for spec in CACTI.values():
     spec.update(bark_role='cactus', bark_texture='cactus-skin', bark_maps=('albedo', 'normal', 'orm'),
@@ -468,19 +468,29 @@ class Tree:
                 color = [c * shade for c in self.spec['bark']]
                 u = k / sides * around
                 r = radius
+                if self.kind == 'palm' and self.spec.get('natural'):
+                    along = point[2] / (HEIGHT * self.spec['crown'])
+                    damp = .77 + .23 * math.sin(along * math.pi)
+                    color = [min(1, c * damp * tone) for c, tone in zip(color, (1.12, .98, .77))]
+                    u += .023 * math.sin(2 * angle + point[2] * .44)
                 if cactus_skin:
                     # Four photographed rib crests per repeat. Near meshes carry their valleys in the silhouette;
                     # coarse meshes leave those sub-pixel folds to the same normal map, without aliasing the radius.
                     if sides >= around * 8:
-                        r *= .91 + .09 * math.cos(k / sides * around * 4 * math.tau)
+                        r *= .94 + .06 * math.cos(k / sides * around * 4 * math.tau)
                     u += .125
+                    # The axils receive less skylight where an arm meets the trunk.
+                    if points[0][2] > 0:
+                        shade_at_joint = 1 - .32 * math.exp(-travelled / (self.spec['trunk'] * 1.6))
+                        color = [c * shade_at_joint for c in color]
                     # Corking belongs to the old foot, not to a repeating patch up every arm. The irregular boundary
                     # and slow pigmentation changes keep the stem from reading as a manufactured green extrusion.
-                    age = self.spec['weather'] * math.exp(-max(0, point[2]) / 4.2)
-                    age *= .8 + .2 * math.sin(3 * angle + self.spec['seed'])
-                    pigment = .96 + .04 * math.sin(point[2] * .57 + 2 * angle)
+                    age = self.spec['weather'] * math.exp(-max(0, point[2]) / 5.8)
+                    age *= .82 + .18 * math.sin(3 * angle + self.spec['seed'])
+                    pigment = 1.0 + .105 * math.sin(point[2] * .58 + 2 * angle + self.spec['seed'])
+                    pigment *= 1 - .21 * math.exp(-max(0, point[2]) * .85)
                     color = [min(1, pigment * (c * (1 - age) + old * age))
-                             for c, old in zip(color, (1, .73, .46))]
+                             for c, old in zip(color, (1, .60, .32))]
                 row.append(self.vertex(add(point, direction, r), normal, color,
                                        [u, -travelled * around / (circumference * aspect)]))
             ids.append(row)
@@ -1071,13 +1081,21 @@ class Tree:
                                      [0, 0, rise - 2 * sag * s]))
             up = normalized(cross(tangent, side))
             roll = twist * s
-            left = add(add(point, side, half * math.cos(fold + roll)), up, half * math.sin(fold + roll))
-            right = add(add(point, side, -half * math.cos(fold - roll)), up, half * math.sin(fold - roll))
+            width = half
+            if self.spec.get('natural') and segments > 1:
+                width *= .72 + .34 * math.sin(s * 2.7)
+            left = add(add(point, side, width * math.cos(fold + roll)), up, width * math.sin(fold + roll))
+            right = add(add(point, side, -width * math.cos(fold - roll)), up, width * math.sin(fold - roll))
             row = [[p[0], p[1], max(p[2], .05)] for p in ([left, point, right] if folded else [left, right])]
             rows.append(row)
             # The crown shades as a dome: lit on top, dark beneath and toward the trunk.
-            normals.append([normalized(add(normalized(sub(p, centre)), [0, 0, .5])) for p in row])
-            colors.append([[c * (.8 + .2 * s) for c in color]] * len(row))
+            if self.spec.get('natural'):
+                # Folded fronds catch light along one side of the rachis. Inner leaflets see less sky.
+                normals.append([normalized(add(normalized(sub(p, centre)), up, .59)) for p in row])
+                colors.append([[c * (.68 + .32 * s ** .8) for c in color]] * len(row))
+            else:
+                normals.append([normalized(add(normalized(sub(p, centre)), [0, 0, .5])) for p in row])
+                colors.append([[c * (.8 + .2 * s) for c in color]] * len(row))
             v = BASE_V + (TIP_V - BASE_V) * s
             uvs.append([[edges[0], v], [stem, v], [edges[1], v]] if folded else [[edges[0], v], [edges[1], v]])
         self.surface(rows, normals, colors, uvs)
@@ -1096,7 +1114,14 @@ class Tree:
         foot, crown = spec['trunk'], spec['top']
         radii = [crown + (foot - crown) * (1 - k / rings) ** 2 + .35 * foot * math.exp(-points[k][2] / 1.2)
                  for k in range(rings + 1)]
-        self.tube(points, radii, level['sides'], .96 if natural else .9, aspect=.85 if natural else 1.6)
+        if natural and level.get('collar', True):
+            # Persistent leaf bases form a rough collar around the growing point.
+            points[-1] = add(end, [0, 0, -1.55 * crown])
+            points.extend((add(end, [0, 0, -crown * .68]), add(end, [0, 0, crown * .57])))
+            radii[-1] = crown * 1.23
+            radii.extend((crown * 1.46, crown * .06))
+        self.tube(points, radii, level['sides'], .99 if natural else .9, cap=1 if natural else 0,
+                  aspect=.67 if natural else 1.6)
         reach = spec['reach'] * HEIGHT
         centre = add(end, [0, 0, -reach * .35])
         tint = spec['leaves']
@@ -1112,27 +1137,44 @@ class Tree:
             length = reach * (.52 + .48 * min(1, age * 3) if natural else .7 + .3 * min(1, age * 3))
             length *= rng.uniform(.8, 1.15) if natural else rng.uniform(.9, 1.08)
             direction = phase + k * 2.39996 + (rng.uniform(-.24, .24) if natural else 0)
-            base = add(end, [math.cos(direction), math.sin(direction), 0], crown * .6)
+            base = add(end, [math.cos(direction), math.sin(direction), 0], crown * (.35 if natural else .6))
             if natural:
                 base[2] += crown * (1 - 2 * age)
             shade = (1.05 - .15 * age) * rng.uniform(.94, 1.04)
-            sweep = rng.uniform(-.16, .16) if natural else 0
-            twist = rng.uniform(-.45, .45) if natural else 0
+            if natural:
+                sag *= 1 + .21 * math.sin(3.3 * k + phase)
+                base[2] -= age ** 4 * .79 * crown
+            sweep = rng.uniform(-.23, .23) if natural else 0
+            twist = rng.uniform(-.72, .72) if natural else 0
             segments = level['segments'] + (1 if natural and level['fold'] and age > .35 else 0)
             elevation += rng.uniform(-6, 6)
             mirror = rng.random() < .5
             # Generate the same botanical crown at every level, then retain a spread of its fronds. Changing detail
             # must not reroll the trunk's bend, crown outline or the ages and directions of the retained fronds.
             if k in selected:
+                color = [c * shade for c in tint]
+                if natural:
+                    color = [min(1, color[0] + .035 + .10 * age), color[1] * (1.055 - .18 * age ** 3),
+                             color[2] * (1 - .23 * age ** 2)]
+                width = level['width']
+                if natural:
+                    width *= 1.19 + .18 * math.sin(phase - k * 4.7)
+                    if spec['cutout'] == 'date-palm-frond':
+                        width *= 1.21
                 self.frond(base, direction, elevation, length, sag, spec['fold'], segments, level['fold'],
-                           [c * shade for c in tint], centre, level['width'], sweep, twist, mirror)
+                           color, centre, width, sweep, twist, mirror)
         # Dead fronds hang down the trunk under the crown, dry and tan.
         for k in range(round(spec['dead'] * level['dead'])):
             direction = phase + rng.uniform(0, math.tau)
             base = add(end, [math.cos(direction), math.sin(direction), -.4], crown * .7)
             dry = [t * d * rng.uniform(.8, 1) for t, d in zip(tint, spec['dry'])]
-            self.frond(base, direction, rng.uniform(-86, -74), reach * rng.uniform(.55, .7), 0, 0, 1,
-                       level['fold'], dry, centre)
+            if natural:
+                dry = [min(1, dry[0] * 1.19), dry[1] * .73, dry[2] * .72]
+                self.frond(base, direction, rng.uniform(-76, -47), reach * rng.uniform(.28, .62), .27, -23,
+                           2 if level['fold'] else 1, False, dry, centre, 1.35, sweep=.15, twist=.39)
+            else:
+                self.frond(base, direction, rng.uniform(-86, -74), reach * rng.uniform(.55, .7), 0, 0, 1,
+                           level['fold'], dry, centre)
 
     # Cacti
 
@@ -1142,8 +1184,8 @@ class Tree:
         path = points[:-1] + [add(tip, axis, -radius)] if cap else list(points)
         # A mature column swells above the narrower, corked foot, then tapers into a small growing tip. A broad,
         # hemispherical cap on a constant radius cylinder is the characteristic toy-cactus failure.
-        radii = [radius * (.79 + .24 * math.sin(math.pi * i / max(1, len(path) - 1))
-                           - .12 * i / max(1, len(path) - 1)) for i in range(len(path))]
+        radii = [radius * (.81 + .25 * math.sin(math.pi * i / max(1, len(path) - 1))
+                           - .13 * i / max(1, len(path) - 1)) for i in range(len(path))]
         cap_radius = radii[-1]
         for k in range(1, cap + 1):
             angle = math.pi / 2 * k / cap
@@ -1153,18 +1195,19 @@ class Tree:
             radii[-1] *= .12
         around = self.spec['around'] if radius >= self.spec['trunk'] * .85 else 2
         # Keep areoles legible at the board's viewing distance instead of filtering them into smooth green stripes.
-        self.tube(path, radii, sides, 1.0, around, cap, cactus_skin=True, aspect=2.1)
+        self.tube(path, radii, sides, 1.0, around, cap, cactus_skin=True, aspect=2.71)
 
     def flower(self, tip, radius, count):
         """White blossoms in a ring around a stem's crown: small cards leaning out from its dome, so the iso view sees
         them as flowers on the stem rather than a disc on its top."""
         phase = self.rng.uniform(0, math.tau)
-        size = radius * .50
+        size = radius * 1.02
         for k in range(count):
             azimuth = phase + k * math.tau / count
             out, across = [math.cos(azimuth), math.sin(azimuth), 0], [-math.sin(azimuth), math.cos(azimuth), 0]
             up = normalized(add([0, 0, 1], out, .7))
-            base = add(add(tip, out, radius * .42), [0, 0, -radius * .42])
+            # Root the petals within this stem's tapered cap. An arm is narrower than the main trunk.
+            base = add(add(tip, out, radius * .21), [0, 0, -radius * .39])
             rows = [[add(add(base, up, size * s), across, -size / 2), add(add(base, up, size * s), across, size / 2)]
                     for s in (0, 1)]
             normal = normalized(add([0, 0, 1], out))
@@ -1181,9 +1224,9 @@ class Tree:
             for k in range(spec['stems']):
                 azimuth = phase + math.tau * (k + rng.uniform(-.25, .25)) / spec['stems']
                 out = [math.cos(azimuth), math.sin(azimuth), 0]
-                stem = radius * rng.uniform(.8, 1.05)
-                top = HEIGHT * (1 if k == 0 else rng.uniform(.40, .91))
-                reach = radius * (.35 if k == 0 else rng.uniform(5.3, 7.6))
+                stem = radius * rng.uniform(.72, 1.09)
+                top = HEIGHT * (1 if k == 0 else rng.uniform(.24, .92))
+                reach = radius * (.35 if k == 0 else rng.uniform(4.5, 9.1))
                 foot = add(self.axis(0), out, radius * (0 if k == 0 else 1.1))
                 bend = add(self.axis(top * .22), out, reach * .9)
                 end = add(self.axis(top), out, reach)
@@ -1192,26 +1235,30 @@ class Tree:
             return
         rings = level['rings']
         self.column([self.axis(HEIGHT * k / rings) for k in range(rings + 1)], radius, level['sides'], level['cap'])
-        tips = [self.axis(HEIGHT)]
+        tips = [(self.axis(HEIGHT), radius)]
         phase = rng.uniform(0, math.tau)
         for k in range(spec['arms']):
             # An arm leaves the column level, turns up at its elbow and rises beside it.
-            scatter = spec.get('scatter', .15)
-            direction = phase + math.tau * (k + rng.uniform(-scatter, scatter)) / spec['arms']
+            # New arms appear at uneven intervals around the stem. Their bearings stay fixed across detail levels.
+            scatter = spec.get('scatter', .37)
+            direction = phase + k * 2.39996 + rng.uniform(-scatter, scatter)
             out = [math.cos(direction), math.sin(direction), 0]
-            arm = radius * spec['arm'] * rng.uniform(.92, 1.05)
+            arm = radius * spec['arm'] * rng.uniform(.79, 1.13)
             low = HEIGHT * rng.uniform(*spec['heights'])
-            high = min(HEIGHT * .9, low + HEIGHT * rng.uniform(.24, .4))
-            reach = rng.uniform(*spec['reach'])
+            # Larger shoulders turn upward beside the oldest stem. Young arms may end just above the elbow.
+            height = rng.uniform(.22, .51) if k % 3 != 1 else rng.uniform(.11, .26)
+            high = min(HEIGHT * rng.uniform(.82, .96), low + HEIGHT * height)
+            reach = rng.uniform(*spec['reach']) * min(1, .45 + 2.1 * height)
             origin = self.axis(low)
-            corner = add(self.axis(low + arm * rng.uniform(-.4, .5)), out, reach)
-            end = add(self.axis(high), out, reach * rng.uniform(.95, 1.08))
+            corner = add(self.axis(low + arm * rng.uniform(-1.4, .9)), out, reach)
+            end = add(self.axis(high), out, reach * rng.uniform(.84, 1.27))
+            end = add(end, [-out[1], out[0], 0], reach * rng.uniform(-.42, .42))
             # A many-armed saguaro over its budget bends its arms in fewer rings.
             count = max(2, round(level['arm_rings'] * thinning))
             # Spend the arm's rings at its curved shoulder; the upper column is almost straight.
             self.column([bezier(origin, corner, end, (j / count) ** 1.4) for j in range(count + 1)], arm, level['arm_sides'],
                         level['arm_cap'])
-            tips.append(end)
+            tips.append((end, arm))
             if k < spec.get('forks', 0):
                 # A veteran's secondary arm grows from the parent, not from a detached cluster. Keep it shorter
                 # and slimmer, with a different bearing and the same connection at every LOD.
@@ -1222,10 +1269,10 @@ class Tree:
                 tip = add(elbow, [0, 0, 1], rng.uniform(4.5, 7.5))
                 self.column([bezier(start, elbow, tip, j / count) for j in range(count + 1)], arm * .57,
                             level['arm_sides'], level['arm_cap'])
-                tips.append(tip)
+                tips.append((tip, arm * .57))
         if spec['flowers']:
-            for tip in tips:
-                self.flower(tip, radius, level['blossoms'])
+            for tip, thickness in tips:
+                self.flower(tip, thickness, level['blossoms'])
 
     # Levels
 
@@ -1257,8 +1304,11 @@ def grow(kind, spec, index, thinning):
             # The near crown, thinned to the level's share of its fronds.
             level = dict(level, kept=True, **kept)
         if spec.get('natural') and index:
-            # The far level's frond count is fitted to the middle level's cover and colour at its switch.
-            level = dict(level, fronds=.8 if index == 1 else .75, width=1.15 if index == 1 else 1.35)
+            if index == 1:
+                level = dict(level, fronds=.8, width=1.22)
+            else:
+                # Dense crowns hide the collar at this size. Spend its triangles on more, narrower fronds.
+                level = dict(level, fronds=.75, width=spec.get('far_spread', 1.61), collar='far_spread' not in spec)
         tree.palm(level, thinning)
     elif kind == 'cactus':
         tree.cactus(CACTUS_LEVELS[index], thinning)
