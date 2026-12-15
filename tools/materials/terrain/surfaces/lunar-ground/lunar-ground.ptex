@@ -41,7 +41,7 @@
       },
       "seed_int": 0,
       "node_position": {
-        "x": 0,
+        "x": -412,
         "y": 0
       }
     },
@@ -55,7 +55,7 @@
       },
       "seed_int": 0,
       "node_position": {
-        "x": 0,
+        "x": -412,
         "y": 240
       }
     },
@@ -69,7 +69,7 @@
       },
       "seed_int": 0,
       "node_position": {
-        "x": 0,
+        "x": -412,
         "y": 480
       }
     },
@@ -330,8 +330,8 @@
       "type": "graph",
       "parameters": {},
       "node_position": {
-        "x": 400,
-        "y": 500
+        "x": -12,
+        "y": 260
       },
       "seed_int": 0,
       "nodes": [
@@ -921,6 +921,305 @@
           "to_port": 0
         }
       ]
+    },
+    {
+      "name": "LunarRegolith",
+      "label": "Lunar regolith",
+      "type": "graph",
+      "node_position": {
+        "x": 110,
+        "y": 70
+      },
+      "seed_int": 0,
+      "parameters": {},
+      "nodes": [
+        {
+          "name": "gen_inputs",
+          "type": "ios",
+          "parameters": {},
+          "node_position": {
+            "x": -450,
+            "y": -500
+          },
+          "seed_int": 0,
+          "ports": [
+            {
+              "name": "Pigment",
+              "type": "rgba",
+              "group_size": 0
+            },
+            {
+              "name": "Height and neighbourhoods",
+              "type": "rgba",
+              "group_size": 0
+            }
+          ],
+          "seed_locked": true
+        },
+        {
+          "name": "gen_outputs",
+          "type": "ios",
+          "parameters": {},
+          "node_position": {
+            "x": 1320,
+            "y": -500
+          },
+          "seed_int": 0,
+          "ports": [
+            {
+              "name": "Pigment",
+              "type": "rgba",
+              "group_size": 0
+            },
+            {
+              "name": "Height and neighbourhoods",
+              "type": "rgba",
+              "group_size": 0
+            }
+          ]
+        },
+        {
+          "name": "LocalGrains",
+          "type": "translate",
+          "parameters": {
+            "translate_x": -0.31640625,
+            "translate_y": -0.20703125
+          },
+          "node_position": {
+            "x": 0,
+            "y": -470
+          },
+          "seed_int": 0,
+          "generic_size": 2
+        },
+        {
+          "name": "Impact1",
+          "type": "sdcircle",
+          "parameters": {
+            "cx": 0.291015625,
+            "cy": -0.314453125,
+            "r": 0.119140625
+          },
+          "node_position": {
+            "x": 0,
+            "y": 0
+          },
+          "seed_int": 0
+        },
+        {
+          "name": "Impact2",
+          "type": "sdcircle",
+          "parameters": {
+            "cx": -0.30078125,
+            "cy": -0.013671875,
+            "r": 0.08984375
+          },
+          "node_position": {
+            "x": 0,
+            "y": 196
+          },
+          "seed_int": 0
+        },
+        {
+          "name": "Impact3",
+          "type": "sdcircle",
+          "parameters": {
+            "cx": 0.341796875,
+            "cy": 0.25390625,
+            "r": 0.08984375
+          },
+          "node_position": {
+            "x": 0,
+            "y": 392
+          },
+          "seed_int": 0
+        },
+        {
+          "name": "Impact4",
+          "type": "sdcircle",
+          "parameters": {
+            "cx": -0.3203125,
+            "cy": 0.28125,
+            "r": 0.08203125
+          },
+          "node_position": {
+            "x": 0,
+            "y": 588
+          },
+          "seed_int": 0
+        },
+        {
+          "name": "Impact5",
+          "type": "sdcircle",
+          "parameters": {
+            "cx": -0.2734375,
+            "cy": -0.330078125,
+            "r": 0.056640625
+          },
+          "node_position": {
+            "x": 0,
+            "y": 784
+          },
+          "seed_int": 0
+        },
+        {
+          "name": "ScanMask",
+          "type": "sdboolean_v",
+          "parameters": {
+            "op1": 0,
+            "op2": 0,
+            "op3": 0,
+            "op4": 0
+          },
+          "node_position": {
+            "x": 345,
+            "y": 0
+          },
+          "seed_int": 0,
+          "generic_size": 4
+        },
+        {
+          "name": "DustMargin",
+          "type": "sdshow",
+          "parameters": {
+            "base": 0,
+            "bevel": 0.041015625
+          },
+          "node_position": {
+            "x": 660,
+            "y": 0
+          },
+          "seed_int": 0
+        },
+        {
+          "name": "FinesColor",
+          "type": "blend2",
+          "parameters": {
+            "amount1": 1,
+            "blend_type1": 0
+          },
+          "node_position": {
+            "x": 930,
+            "y": -585
+          },
+          "seed_int": 0,
+          "generic_size": 1
+        },
+        {
+          "name": "FinesRelief",
+          "type": "blend2",
+          "parameters": {
+            "amount1": 1,
+            "blend_type1": 0
+          },
+          "node_position": {
+            "x": 930,
+            "y": -323
+          },
+          "seed_int": 0,
+          "generic_size": 1
+        }
+      ],
+      "connections": [
+        {
+          "from": "Impact1",
+          "from_port": 0,
+          "to": "ScanMask",
+          "to_port": 0
+        },
+        {
+          "from": "Impact2",
+          "from_port": 0,
+          "to": "ScanMask",
+          "to_port": 1
+        },
+        {
+          "from": "Impact3",
+          "from_port": 0,
+          "to": "ScanMask",
+          "to_port": 2
+        },
+        {
+          "from": "Impact4",
+          "from_port": 0,
+          "to": "ScanMask",
+          "to_port": 3
+        },
+        {
+          "from": "Impact5",
+          "from_port": 0,
+          "to": "ScanMask",
+          "to_port": 4
+        },
+        {
+          "from": "ScanMask",
+          "from_port": 0,
+          "to": "DustMargin",
+          "to_port": 0
+        },
+        {
+          "from": "gen_inputs",
+          "from_port": 0,
+          "to": "LocalGrains",
+          "to_port": 0
+        },
+        {
+          "from": "gen_inputs",
+          "from_port": 0,
+          "to": "FinesColor",
+          "to_port": 0
+        },
+        {
+          "from": "LocalGrains",
+          "from_port": 0,
+          "to": "FinesColor",
+          "to_port": 1
+        },
+        {
+          "from": "DustMargin",
+          "from_port": 0,
+          "to": "FinesColor",
+          "to_port": 2
+        },
+        {
+          "from": "FinesColor",
+          "from_port": 0,
+          "to": "gen_outputs",
+          "to_port": 0
+        },
+        {
+          "from": "gen_inputs",
+          "from_port": 1,
+          "to": "LocalGrains",
+          "to_port": 1
+        },
+        {
+          "from": "gen_inputs",
+          "from_port": 1,
+          "to": "FinesRelief",
+          "to_port": 0
+        },
+        {
+          "from": "LocalGrains",
+          "from_port": 1,
+          "to": "FinesRelief",
+          "to_port": 1
+        },
+        {
+          "from": "DustMargin",
+          "from_port": 0,
+          "to": "FinesRelief",
+          "to_port": 2
+        },
+        {
+          "from": "FinesRelief",
+          "from_port": 0,
+          "to": "gen_outputs",
+          "to_port": 1
+        }
+      ],
+      "shortdesc": "Unbroken dust and gravel",
+      "longdesc": "Use a second phase of the same lunar fines for broad impacts in the scan. Match pigment and reconstructed height before deriving normals and cavities. The terrain mesh supplies the impact relief."
     },
     {
       "name": "SurfaceResponse",
@@ -3030,12 +3329,6 @@
   ],
   "connections": [
     {
-      "from": "PigmentSource",
-      "from_port": 0,
-      "to": "Pigment",
-      "to_port": 0
-    },
-    {
       "from": "HighSource",
       "from_port": 0,
       "to": "RegisteredStructure",
@@ -3046,12 +3339,6 @@
       "from_port": 0,
       "to": "RegisteredStructure",
       "to_port": 1
-    },
-    {
-      "from": "RegisteredStructure",
-      "from_port": 0,
-      "to": "SurfaceResponse",
-      "to_port": 0
     },
     {
       "from": "Pigment",
@@ -3214,6 +3501,30 @@
       "from_port": 0,
       "to": "Material",
       "to_port": 2
+    },
+    {
+      "from": "PigmentSource",
+      "from_port": 0,
+      "to": "LunarRegolith",
+      "to_port": 0
+    },
+    {
+      "from": "RegisteredStructure",
+      "from_port": 0,
+      "to": "LunarRegolith",
+      "to_port": 1
+    },
+    {
+      "from": "LunarRegolith",
+      "from_port": 0,
+      "to": "Pigment",
+      "to_port": 0
+    },
+    {
+      "from": "LunarRegolith",
+      "from_port": 1,
+      "to": "SurfaceResponse",
+      "to_port": 0
     }
   ]
 }
