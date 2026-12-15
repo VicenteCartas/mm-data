@@ -18,7 +18,7 @@ from look_accessories import PAINT, add, f, hk, kb, shared, u
 from glb_geometry import write_glb
 
 PARKS = la.SCENERY/'parks'
-LEAF = 'terrain/surfaces/grassland-floor'  # An opaque leafy green: a clipped hedge's body, the foliage under flowers.
+LEAF = 'vegetation/hedge-foliage'
 MULCH = 'terrain/surfaces/concrete-mulch'
 GRAVEL = 'terrain/surfaces/scatter-stone'
 LAWN = (.80, .92, .66)  # Mown, greener than the board's meadow.

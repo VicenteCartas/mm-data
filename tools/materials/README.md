@@ -256,6 +256,12 @@ U runs across the whole road, kerb to kerb, V along one period, a plain slab's m
 `roads/markings` generates its own fine grain in Material Maker. The renderer masks and tints
 it for lane lines, arrows, stop bars, medians and yellow junction boxes. Edit
 `terrain/surfaces/concrete-ground` for pavement and the exposed concrete base beneath a poured road.
+Bridge parapets, piers and abutments use `terrain/surfaces/concrete-bank`. The truss colour
+tints `structures/common/painted-steel`. Precast retaining walls beside road cuts use
+`scenery/tunnel-concrete`.
+
+`vegetation/hedge-foliage` covers clipped hedges, shrubs and the foliage under flowers.
+`vegetation/dry-grass` supplies the dry grass tufts. The palm cutouts have their own artwork.
 
 ## Exporting
 

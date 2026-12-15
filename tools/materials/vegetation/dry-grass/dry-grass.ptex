@@ -1,6 +1,6 @@
 {
-  "name": "palm-fronds",
-  "label": "palm-fronds \u2014 editable vegetation material",
+  "name": "dry-grass",
+  "label": "dry-grass \u2014 editable vegetation material",
   "type": "graph",
   "parameters": {},
   "nodes": [
@@ -16,8 +16,8 @@
         "x": 900,
         "y": 166
       },
-      "title": "About this material",
-      "text": "Colour artwork from sources/palm-fronds.png, 64 px. Pigment adjusts hue, saturation and value; the defaults keep the artwork as it is. Keep the layout: the models point at its parts. The ...PNG8 groups and the nodes after them only store exact file values; leave them. Export: File > Export material > Godot > Godot 4 Standard into data/models/board/textures/vegetation, then Reload assets in the game's Tuning panel.",
+      "title": "Dry grass",
+      "text": "Ground cover for dry grass tufts. The 64 px artwork in sources/dry-grass.png follows the blade UVs. Pigment adjusts hue, saturation and value. Keep the PNG8 groups and output nodes unchanged.",
       "color": {
         "type": "Color",
         "r": 0.18,
@@ -34,7 +34,7 @@
         "y": 0
       },
       "parameters": {
-        "image": "%PROJECT_PATH%/sources/palm-fronds.png",
+        "image": "%PROJECT_PATH%/sources/dry-grass.png",
         "fix_ar": false,
         "clamp": false
       },
