@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from unit_model_geometry import Geometry
+from unit_tree import UprootedTree
 from unit_weapon_shapes import BOOK, draw, held_for, housing_layout, rule_for
 from modular_turret_profiles import add_profiles
 
@@ -39,6 +40,13 @@ def build_equipment(catalog, output, export_asset):
                         framed.setdefault(item['internalName'], set()).add(chassis_rule['profile'])
 
     def module(item, rule, style='default', low_detail=False, options=None):
+        if rule['look'] == 'tree-club':
+            key = 'equipment/uprooted-tree'
+            for level in range(3):
+                name = key + (f'-lod{level}' if level else '')
+                assets[name] = export_asset(UprootedTree(level), output, name, 'equipment', item['family'],
+                                            'hand-prop-v1', {'root': 'root', 'aim': 'mount'})
+            return 'units/modular/'+key+'.json'
         mount = dict(item, location='mount', rear=False)
         rule = deepcopy(rule)
         if style != 'default' and rule['look'] in ('barrel', 'gatling'):

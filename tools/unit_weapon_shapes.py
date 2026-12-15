@@ -905,29 +905,9 @@ def _flexible(geometry, group, rule):
     geometry.emitter(contact, (0, 1, 0), group, 'contact', 'melee')
 
 
-def _wood_branch(geometry, start, end, width, taper, group):
-    axis = normal(sub(end, start))
-    side = normal(cross(axis, (1, 0, 0)))
-    up = cross(axis, side)
-    rings = [[add(center, add(mul(side, cos(2*pi*i/7)*width*factor/2),
-                              mul(up, sin(2*pi*i/7)*width*factor/2))) for i in range(7)]
-             for center, factor in ((start, 1), (end, taper))]
-    geometry.face(list(reversed(rings[0])), group, 'wood')
-    geometry.face(rings[1], group, 'wood')
-    for i in range(7):
-        j = (i+1) % 7
-        geometry.face([rings[0][i], rings[0][j], rings[1][j], rings[1][i]], group, 'bark')
-
-
 def _club(geometry, group, rule):
     look = rule['look']
-    if look == 'tree-club':
-        _wood_branch(geometry, (0, -2, -4), (0, 8, 14), 2.8, 1.9, group)
-        _wood_branch(geometry, (0, 4, 7), (-5, 8, 12), 2.6, .5, group)
-        _wood_branch(geometry, (0, 6, 10), (4.5, 10, 12), 2.2, .45, group)
-        _wood_branch(geometry, (.5, 7, 12), (1, 6, 17), 2, .35, group)
-        contact = (0, 9, 15)
-    elif look == 'limb-club':
+    if look == 'limb-club':
         geometry.beam((0, -2, -4), (0, 2, 4), 2.2, 2.2, group, 'dark', 3)
         geometry.beam((0, 1, 2), (0, 5, 8), 5, 4.5, group, 'paint', 4, .8)
         geometry.beam((-3, 6, 10), (3, 6, 10), 4.3, 4.3, group, 'metal', 5)
@@ -1231,7 +1211,7 @@ def _detailed(geometry, mount, rule, position, scale):
     shape, group, look = Geometry(), mount['location'], rule['look']
     if look in ('flail', 'chain-whip', 'wrecking-ball'):
         _flexible(shape, group, rule)
-    elif look in ('tree-club', 'limb-club', 'girder-club'):
+    elif look in ('limb-club', 'girder-club'):
         _club(shape, group, rule)
     elif look in ('chainsaw', 'buzzsaw', 'dual-saw', 'rock-cutter'):
         _saw(shape, group, rule)

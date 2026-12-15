@@ -39,9 +39,10 @@ The contents of `modular/`:
 - `equipment.json`: the equipment catalog. It maps MegaMek equipment, by internal name, to a weapon piece, and gives
   fallbacks by weapon family (laser, missile, ballistic and so on) for anything unmapped.
 - `equipment/library/`: the weapon and equipment pieces, several hundred of them, named by a short hash such as
-  `6a7da3263b8f45066e0b.glb`. Only the catalog says which is which. `equipment/` also holds three named reference
-  pieces (`ppc`, `srm-6`, `searchlight`) and `equipment/round/`, round-bodied laser variants the catalog does not
-  currently use.
+  `6a7da3263b8f45066e0b.glb`. The catalog identifies each piece. `equipment/` also holds the named
+  references (`ppc`, `srm-6`, `searchlight`), round-bodied laser variants in `equipment/round/` and
+  `uprooted-tree.glb`. The tree uses `hand-prop-v1`, with its origin at the centre of the visible palm.
+  `tools/unit_tree.py` builds its three levels with 936, 244 and 76 triangles.
 - `troops/`: single figures, such as the infantry trooper `rifle-standing`, the jump trooper `jump-standing` and the
   battle armour suit `elemental-standing`. Kneeling, walking and jumping are animated from the standing figure.
 - `transports/`: the vehicles of motorized and mechanized infantry (`motorized`, `tracked`, `wheeled`, `hover`).
@@ -115,7 +116,8 @@ The numbers live in `tools/unit_model_geometry.py` (`LOD_TRIANGLE_BUDGETS`), `to
 
 - Author in Python with +x right, +y forward and +z up. The GLB is standard glTF with Y up; the exporter converts on
   the way out and MegaMek converts back. Colours are authored as seen on screen and stored as linear colour.
-- Materials use roles. `paint` takes the unit's camouflage and `detail` keeps its own colour. The `bark` role uses the shared bark texture.
+- Materials use roles. `paint` takes the unit's camouflage and `detail` keeps its own colour. The uprooted tree
+  references the board materials `vegetation/forest-bark` and `scenery/timber-endgrain` directly from its GLB.
   The Marauder uses the shared [armour primer](../board/textures/units/armour-primer.tres) under
   `paint` and separate `authored/` finishes for its unpainted parts.
   The main 3D board reads glTF roughness/metallic factors,

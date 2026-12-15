@@ -51,7 +51,7 @@ def normal(a):
 
 PALETTE = {'paint': (.72, .75, .72), 'edge': (.50, .54, .53),
            'metal': (.22, .26, .28), 'dark': (.065, .085, .095),
-           'bark': (.491569, .338235, .311176), 'wood': (.70, .49, .25),
+           'wood': (.70, .49, .25),
            'glass': (.21, .67, .73), 'skin': (.64, .51, .40),
            # Weapon tips: red lasers, blue PPCs, green TAG, orange plasma. Cockpit glazing stays 'glass'.
            'laser': (.86, .13, .11), 'ppc': (.20, .48, 1.0), 'tag': (.22, .80, .30), 'plasma': (.97, .55, .12),
@@ -59,12 +59,7 @@ PALETTE = {'paint': (.72, .75, .72), 'edge': (.50, .54, .53),
            'lamp': (.99, .94, .62)}
 
 
-def material_uv(point, face_normal, material):
-    if material == 'bark':
-        # Match the board trees' four-unit bark repeat and vertical grain.
-        if abs(face_normal[2]) >= max(abs(face_normal[0]), abs(face_normal[1])):
-            return point[0]/4, point[1]/4
-        return (point[0] if abs(face_normal[1]) > abs(face_normal[0]) else point[1])/4, point[2]/4
+def material_uv(point, face_normal):
     axes = sorted(range(3), key=lambda axis: abs(face_normal[axis]))[:2]
     return point[axes[0]]/16, point[axes[1]]/16
 
@@ -167,10 +162,10 @@ class Geometry:
             n = normal(cross(sub(points[1], points[0]), sub(points[2], points[0])))
             color = PALETTE[material]
             # Keep separate paint and fixed-color surfaces for owner/camouflage tinting.
-            part = (group, 'paint' if material in ('paint', 'edge') else 'bark' if material == 'bark' else 'detail')
+            part = (group, 'paint' if material in ('paint', 'edge') else 'detail')
             # Static planar paint coordinates in the asset's rest pose, shared across rigid nodes.
             for p, original in zip(points, tri):
-                uv = material_uv(original, n, material) if paint_uv else ()
+                uv = material_uv(original, n) if paint_uv else ()
                 vertex = tuple(round(x, 7) for x in (*p, *n, *color, 1, *uv))
                 key = (group, vertex)
                 if key not in unique:
@@ -184,7 +179,7 @@ class Geometry:
             entry['parts'] = [{'meshpartid': g+'-'+role, 'materialid': role} for g, role in parts if g == group]
             entry['children'] = [node(child) for child in self.pivots if self.parents[child] == group]
             return entry
-        roles = ['paint', 'detail'] + (['bark'] if any(role == 'bark' for _, role in parts) else [])
+        roles = ['paint', 'detail']
         model = {'version': [0, 1], 'id': name, 'meshes': [],
                  'materials': [{'id': role, 'diffuse': [1, 1, 1], **unit_surface(role, name)} for role in roles],
                  'nodes': [node('root')]}

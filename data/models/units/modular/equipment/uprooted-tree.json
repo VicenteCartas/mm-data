@@ -1,0 +1,43 @@
+{
+  "schema": 2,
+  "kind": "equipment",
+  "family": "club",
+  "mesh": "uprooted-tree.glb",
+  "bounds": {
+    "min": [
+      -10.964768599852833,
+      -14.418870289725408,
+      -10.154508533520685
+    ],
+    "max": [
+      8.220857640072936,
+      31.9577235675033,
+      5.955706187074749
+    ]
+  },
+  "rig": "hand-prop-v1",
+  "joints": {
+    "root": "root",
+    "aim": "mount"
+  },
+  "locations": {},
+  "hardpoints": [],
+  "emitters": [
+    {
+      "id": "emitter-0",
+      "node": "mount",
+      "position": [
+        -1,
+        26,
+        -3.8
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "role": "contact",
+      "effect": "melee"
+    }
+  ]
+}
