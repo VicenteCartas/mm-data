@@ -616,31 +616,41 @@ class Tree:
         side = 2 - j
         widths = (rng.uniform(.65, .85), rng.uniform(.14, .48), rng.uniform(.06, .42))
 
+        mid = self.stem if edges[0] == 0 else 1 - self.stem
+
         def spine(grid):
-            return [[row[j], between(row[1], row[side], widths[i])] for i, row in enumerate(grid)]
+            lead = [[row[j], between(row[1], row[side], widths[i])] for i, row in enumerate(grid)]
+            # Keep the lower crease on the original stem even when one wing is cropped.
+            span = sub(lead[0][1], lead[0][0])
+            lead[0] = [add(grid[0][1], span, i - mid) for i in (0, 1)]
+            return lead
 
         uvs = [[[u, v] for u in edges] for v in (BASE_V, (BASE_V + TIP_V) / 2, TIP_V)]
         light = [[normalized(n) for n in row] for row in spine(normals)]
         self.surface(spine(rows), light, spine(colors), uvs)
 
         # Lay the younger shoot over the fold with its stem inside the first spray.
-        s = rng.uniform(.19, .78)
+        # This stretch of the stem is opaque on both the green and snowy sprays.
+        s = rng.uniform(.46, .57)
         narrow = rng.uniform(.24, .35)
         reach = rng.uniform(.58, .82)
 
-        mid = self.stem if edges[0] == 0 else 1 - self.stem
-
         def shoot(grid):
             lead = spine(grid)
-            root = between(between(*lead[0], mid), between(*lead[1], mid), s)
+            # surface() splits a quad from a to c. Interpolate on that triangle, since
+            # the bend and taper of the spray pull a bilinear patch away from the mesh.
+            (a, b), (d, c) = lead[:2]
+            root = add(a, sub(c, a), min(mid, s))
+            root = add(root, sub(b if mid > s else d, a), abs(mid - s))
             fold = sub(between(grid[0][side], grid[1][side], s), between(grid[0][1], grid[1][1], s))
             return [[add(root, fold, (i - mid) * narrow * 2) for i in (0, 1)],
                     [between(grid[2][side], grid[2][1], reach), grid[2][side]]]
 
         light = [[normalized(n) for n in row] for row in shoot(normals)]
         spray = shoot(rows)
-        for p in spray[0]:
-            p[2] = max(p[2], .05)
+        if min(p[2] for p in spray[0]) < .05:
+            z = between(*spray[0], mid)[2]
+            spray[0][0][2] = spray[0][1][2] = z
         self.surface(spray, light, shoot(colors), [uvs[0], uvs[-1]])
 
     def upright(self, z0, z1, width, azimuth, shade):
